@@ -1,0 +1,16 @@
+numpy
+pandas
+scikit-learn
+tensorflow
+shap
+lime
+matplotlib
+seaborn
+yfinance
+streamlit
+plotly
+psutil
+gunicorn
+flask  # For API integration
+pyyaml # For configuration files
+pytest # For unit testing

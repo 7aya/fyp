@@ -1,0 +1,107 @@
+import numpy as np
+import pandas as pd
+import tensorflow as tf
+from tensorflow.keras.models import Model
+from tensorflow.keras.models import Model, load_model
+from tensorflow.keras.layers import Input, Dense, Dropout
+from tensorflow.keras.regularizers import l1_l2
+from sklearn.preprocessing import StandardScaler
+import joblib
+import os
+
+
+def load_data():
+    """
+    Load preprocessed financial data from the correct `data/` directory.
+    :return: DataFrame and Scaled feature matrix (numpy array).
+    """
+    base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    file_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")
+
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"Error: {file_path} not found. Run `utils/data_preprocessing.py` first.")
+
+    df = pd.read_csv(file_path)
+    df['timestamp'] = pd.to_datetime(df['timestamp'], utc=True)
+
+    feature_cols = ["Open", "High", "Low", "Close", "Volume"]
+    df_filtered = df[feature_cols]
+
+    scaler = joblib.load(os.path.join(base_dir, "models", "scaler.pkl"))
+    data_scaled = scaler.transform(df_filtered)
+
+    return df, data_scaled
+
+
+def build_autoencoder(input_dim):
+    """
+    Build an Autoencoder model with regularization and dropout.
+
+    :param input_dim: Number of input features.
+    :return: Compiled autoencoder model.
+    """
+    input_layer = tf.keras.layers.Input(shape=(input_dim,))
+
+    # Encoder
+    encoded = Dense(64, activation='relu', activity_regularizer=l1_l2(1e-5, 1e-4))(input_layer)
+    encoded = Dropout(0.2)(encoded)
+    encoded = Dense(32, activation='relu')(encoded)
+
+    # Bottleneck
+    bottleneck = Dense(16, activation='relu')(encoded)
+
+    # Decoder
+    decoded = Dense(32, activation='relu')(bottleneck)
+    decoded = Dropout(0.2)(decoded)
+    decoded = Dense(64, activation='relu')(decoded)
+    output = Dense(input_dim, activation='sigmoid')(decoded)
+
+    autoencoder = tf.keras.models.Model(inputs=input_layer, outputs=output)
+    autoencoder.compile(optimizer='adam', loss='mean_squared_error')
+
+    return autoencoder
+
+
+def detect_anomalies(autoencoder, data, threshold=None):
+    """
+    Detect anomalies using the trained autoencoder.
+
+    :param autoencoder: Trained autoencoder model.
+    :param data: Scaled input data (numpy array).
+    :param threshold: Optional threshold override.
+    :return: Anomaly labels and MSE scores.
+    """
+    reconstructions = autoencoder.predict(data, verbose=0)
+    mse = np.mean(np.square(data - reconstructions), axis=1)
+
+    if threshold is None:
+        threshold = np.percentile(mse, 95)  # Set dynamically
+
+    anomalies = mse > threshold
+    return anomalies.astype(int), mse
+
+
+if __name__ == "__main__":
+    base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    model_path = os.path.join(base_dir, "models", "autoencoder.h5")
+
+    # ✅ Load or rebuild model
+    if os.path.exists(model_path):
+        autoencoder = tf.keras.models.load_model(model_path)
+        print(f"✅ Loaded existing model from {model_path}")
+    else:
+        print("⚠️ Model not found, building new autoencoder...")
+        _, data_scaled = load_data()
+        autoencoder = build_autoencoder(input_dim=data_scaled.shape[1])
+        autoencoder.fit(data_scaled, data_scaled, epochs=50, batch_size=256, validation_split=0.2, verbose=1)
+        autoencoder.save(model_path)
+        print(f"✅ New model trained and saved to {model_path}")
+
+    # ✅ Load data and run detection
+    df, data_scaled = load_data()
+    df["Anomaly"], mse = detect_anomalies(autoencoder, data_scaled)
+
+    # ✅ Save results
+    output_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")
+    df.to_csv(output_path, index=False)
+    print(f"✅ Anomaly detection complete! Results saved to {output_path}")

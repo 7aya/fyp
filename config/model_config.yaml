@@ -1,0 +1,6 @@
+model:
+  architecture: "autoencoder"
+  latent_dim: 16
+  epochs: 50
+  batch_size: 32
+  optimizer: "adam"
