@@ -1,6 +1,15 @@
 from flask import Flask, jsonify, request
 import pandas as pd
 import os
+from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+
+app = FastAPI()
+
+@app.get("/")
+def root():
+    return {"message": "🚀 Financial Anomaly Detection API is live!"}
+
 
 app = Flask(__name__)
 
