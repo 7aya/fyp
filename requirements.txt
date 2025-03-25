@@ -13,16 +13,8 @@ psutil
 gunicorn
 Flask
 gunicorn
-tensorflow
 joblib
-pandas
-numpy
 uvicorn
 fastapi
-tensorflow
-joblib
-pandas
-numpy
-flask  # For API integration
 pyyaml # For configuration files
 pytest # For unit testing
