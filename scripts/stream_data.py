@@ -143,6 +143,34 @@ def detect_anomaly(data_df):
         logger.error(f"❌ Anomaly detection error: {e}")
         return np.zeros(len(data_df), dtype=bool), np.zeros(len(data_df))
 
+# At the bottom of stream_data.py and stream_data_lstm.py
+
+def handle_fallback(symbol, model_path, scaler_path, log_file):
+    """
+    Simulates fallback anomaly handling by generating dummy data.
+    """
+    import pandas as pd
+    import numpy as np
+    from datetime import datetime
+
+    timestamp = datetime.now().isoformat()
+    open_price = np.random.uniform(400, 420)
+    high = open_price + np.random.uniform(0, 5)
+    low = open_price - np.random.uniform(0, 5)
+    close = np.random.uniform(low, high)
+    volume = int(np.random.uniform(1e5, 5e6))
+    is_anomaly = True
+    mse = float(np.random.uniform(0.01, 1.0) * 1e11)
+
+    row = [timestamp, symbol, open_price, high, low, close, volume, is_anomaly, mse]
+
+    df = pd.DataFrame([row], columns=[
+        "timestamp", "symbol", "Open", "High", "Low", "Close", "Volume", "is_anomaly", "mse"
+    ])
+
+    df.to_csv(log_file, mode="a", header=not os.path.exists(log_file), index=False)
+    return df
+
 
 def main():
     logger.info("🚀 Alpaca Streaming Started")
