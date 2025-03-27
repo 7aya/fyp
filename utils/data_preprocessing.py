@@ -19,7 +19,7 @@ def fetch_stock_data(ticker="AAPL", period="7d", interval="1m"):
     :return: Pandas DataFrame of historical stock data
     """
     try:
-        # ✅ Adjust period if using '1m' interval to avoid Yahoo restriction
+        #  Adjust period if using '1m' interval to avoid Yahoo restriction
         if interval == "1m" and period not in ["1d", "2d", "3d", "7d"]:
             print("⚠️ Yahoo Finance restricts 1-minute data to a maximum of 7 days. Adjusting period to '7d'.")
             period = "7d"
@@ -27,7 +27,7 @@ def fetch_stock_data(ticker="AAPL", period="7d", interval="1m"):
         stock = yf.Ticker(ticker)
         df = stock.history(period=period, interval=interval)
 
-        # ✅ Ensure timestamp exists
+        #  Ensure timestamp exists
         if df.empty:
             raise ValueError("❌ No data fetched from Yahoo Finance. Check the stock symbol or API.")
 
@@ -35,14 +35,14 @@ def fetch_stock_data(ticker="AAPL", period="7d", interval="1m"):
         df.rename(columns={"Datetime": "timestamp"}, inplace=True)
         df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce", utc=True)
 
-        # ✅ Drop any rows with missing timestamps
+        #  Drop any rows with missing timestamps
         df.dropna(subset=["timestamp"], inplace=True)
 
         print(f"✅ Fetched {len(df)} data points for {ticker}.")
         return df
     except Exception as e:
         print(f"❌ Error fetching data: {e}")
-        return None  # ✅ Prevents crashing if data fetch fails
+        return None
 
 
 def preprocess_data(df):
@@ -57,10 +57,10 @@ def preprocess_data(df):
 
     # Select only necessary columns
     selected_columns = ["timestamp", "Open", "High", "Low", "Close", "Volume"]
-    df = df[selected_columns].copy()  # Prevent SettingWithCopyWarning
+    df = df[selected_columns].copy()
 
     # Handle missing values
-    df.ffill(inplace=True)  # Fill forward for any missing values
+    df.ffill(inplace=True)
 
     # Normalize price columns using Min-Max Scaling
     price_columns = ["Open", "High", "Low", "Close"]
@@ -87,9 +87,9 @@ def save_processed_data(df, filename="../data/processed_data.csv"):
 if __name__ == "__main__":
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     data_dir = os.path.join(base_dir, "data")
-    os.makedirs(data_dir, exist_ok=True)  # ✅ Ensure `data/` directory exists
+    os.makedirs(data_dir, exist_ok=True)
 
-    # ✅ Step 1: Fetch & Save Raw Stock Data
+    #  Fetch & Save Raw Stock Data
     df = fetch_stock_data()
     if df is None:
         raise RuntimeError("❌ Failed to fetch stock data. Exiting script.")
@@ -98,26 +98,26 @@ if __name__ == "__main__":
     df.to_csv(raw_data_path, index=False)
     print(f"✅ Raw data saved to {raw_data_path}")
 
-    # ✅ Step 2: Process Data & Save
+    #  Process Data & Save
     df = preprocess_data(df)
     processed_data_path = os.path.join(data_dir, "processed_data.csv")
     df.to_csv(processed_data_path, index=False)
     print(f"✅ Processed data saved to {processed_data_path}")
 
-    # ✅ Step 3: Apply Temporal Features
+    # Apply Temporal Features
     df = add_temporal_features(df)
     processed_features_path = os.path.join(data_dir, "processed_data_with_features.csv")
     df.to_csv(processed_features_path, index=False)
     print(f"✅ Processed data with features saved to {processed_features_path}")
 
-    # ✅ Step 4: Standardize Data (Only Model Features)
+    # Standardize Data (Only Model Features)
     original_feature_cols = ["Open", "High", "Low", "Close", "Volume"]
-    df_filtered = df[original_feature_cols]  # Remove extra features
+    df_filtered = df[original_feature_cols]
 
     scaler = StandardScaler()
     df_scaled = scaler.fit_transform(df_filtered)
 
-    # ✅ Save Scaler
+    # Save Scaler
     scaler_path = os.path.join(base_dir, "models", "scaler.pkl")
     joblib.dump(scaler, scaler_path)
     print(f"✅ Updated scaler.pkl saved at {scaler_path}")

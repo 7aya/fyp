@@ -34,7 +34,7 @@ def dummy_scaler_and_model(tmp_path):
 
 
 def test_stream_data_fallback(tmp_path, dummy_scaler_and_model):
-    """✅ Test fallback mode writes to log without crashing"""
+    """ Test fallback mode writes to log without crashing"""
     model_path, scaler_path = dummy_scaler_and_model
 
     log_file = tmp_path / "fallback_log.csv"
@@ -49,7 +49,7 @@ def test_stream_data_fallback(tmp_path, dummy_scaler_and_model):
 
 
 def test_lstm_streaming_does_not_crash(tmp_path, dummy_scaler_and_model):
-    """✅ Ensure LSTM streaming works with fallback"""
+    """ Ensure LSTM streaming works with fallback"""
     model_path, scaler_path = dummy_scaler_and_model
 
     log_file = tmp_path / "fallback_log_lstm.csv"
@@ -62,7 +62,7 @@ def test_lstm_streaming_does_not_crash(tmp_path, dummy_scaler_and_model):
 
 
 def test_streaming_handles_missing_symbol_gracefully(tmp_path, dummy_scaler_and_model):
-    """✅ Handles data without `symbol` in index"""
+    """ Handles data without `symbol` in index"""
     model_path, scaler_path = dummy_scaler_and_model
     log_file = tmp_path / "missing_symbol_log.csv"
 

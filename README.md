@@ -3,7 +3,7 @@ Perfect — here’s your complete, clean, and polished `README.md` for your Git
 ---
 
 ```markdown
-# 🧠 Real-Time Financial Anomaly Detection
+#  Real-Time Financial Anomaly Detection
 
 ![streamlit](https://img.shields.io/badge/UI-Streamlit-blue)
 ![fastapi](https://img.shields.io/badge/API-FastAPI-green)
@@ -16,28 +16,28 @@ A real-time anomaly detection system for high-frequency financial data using Aut
 
 ---
 
-## 🚀 Live Demo
+##  Live Demo
 
-- 📊 Streamlit Dashboard: **Real-time anomalies with model switching**
-- 🧩 FastAPI Endpoint: [https://web-production-fefc.up.railway.app](https://web-production-fefc.up.railway.app)
+- Streamlit Dashboard: **Real-time anomalies with model switching**
+- FastAPI Endpoint: [https://web-production-fefc.up.railway.app](https://web-production-fefc.up.railway.app)
 
 ---
 
 ## 📦 Features
 
-- ✅ Real-time anomaly detection using Alpaca Market Data
-- 🤖 Supports both **Autoencoder** and **LSTM Autoencoder** models
-- 📈 Streamlit dashboard with live log visualizations and MSE histograms
-- 🌐 FastAPI deployed on Railway with endpoints for:
+-  Real-time anomaly detection using Alpaca Market Data
+- Supports both **Autoencoder** and **LSTM Autoencoder** models
+- Streamlit dashboard with live log visualizations and MSE histograms
+- FastAPI deployed on Railway with endpoints for:
   - `/` — Root check
   - `/anomalies` — Latest anomaly data
   - `/anomaly-summary` — Anomaly count and latest timestamp
-- 🔄 Fallback mode for offline demo + testing
-- 🧪 Fully tested pipeline: models, logs, streaming, and API
+- Fallback mode for offline demo + testing
+- Fully tested pipeline: models, logs, streaming, and API
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
 | Component     | Tool/Library                          |
 |---------------|----------------------------------------|
@@ -51,7 +51,7 @@ A real-time anomaly detection system for high-frequency financial data using Aut
 
 ---
 
-## 🧪 Running Tests
+##  Running Tests
 
 ```bash
 pytest tests/
@@ -59,14 +59,14 @@ pytest tests/
 
 Tests cover:
 
-- ✅ API endpoints
-- ✅ Model loading
-- ✅ Log format
-- ✅ Streaming scripts + fallback
+- API endpoints
+- Model loading
+- Log format
+- Streaming scripts + fallback
 
 ---
 
-## ⚙️ Running Locally
+## Running Locally
 
 1. **Install requirements**
 
@@ -105,15 +105,15 @@ streamlit run visualization/live_dashboard.py
 
 ---
 
-## 💡 Future Work
+## Future Work
 
-- 🪙 Integrate more financial symbols
-- 📉 WebSocket-based live updates
-- 🧠 Extend to classification + anomaly types
+-  Integrate more financial symbols
+- WebSocket-based live updates
+- Extend to classification + anomaly types
 
 ---
 
-## 🧑‍💻 Author
+## Author
 
 **Aya Bilal** — Final Year Project @ University of Sussex
 

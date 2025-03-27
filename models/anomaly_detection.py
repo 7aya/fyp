@@ -85,7 +85,7 @@ if __name__ == "__main__":
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     model_path = os.path.join(base_dir, "models", "autoencoder.h5")
 
-    # ✅ Load or rebuild model
+    #  Load or rebuild model
     if os.path.exists(model_path):
         autoencoder = tf.keras.models.load_model(model_path)
         print(f"✅ Loaded existing model from {model_path}")
@@ -97,11 +97,11 @@ if __name__ == "__main__":
         autoencoder.save(model_path)
         print(f"✅ New model trained and saved to {model_path}")
 
-    # ✅ Load data and run detection
+    # Load data and run detection
     df, data_scaled = load_data()
     df["Anomaly"], mse = detect_anomalies(autoencoder, data_scaled)
 
-    # ✅ Save results
+    # Save results
     output_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")
     df.to_csv(output_path, index=False)
     print(f"✅ Anomaly detection complete! Results saved to {output_path}")

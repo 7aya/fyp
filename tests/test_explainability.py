@@ -6,7 +6,7 @@ class TestExplainability(unittest.TestCase):
     def test_shap_explanation(self):
         autoencoder, scaler, original_data, data_scaled = load_model_and_data()
 
-        # ✅ Print debugging information
+        #  Print debugging information
         print(f"✅ Autoencoder input shape: {data_scaled.shape}")
         print(f"✅ Original data shape: {original_data.shape}")
 

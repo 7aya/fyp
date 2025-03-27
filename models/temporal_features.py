@@ -8,15 +8,15 @@ def add_temporal_features(df):
     :param df: Pandas DataFrame with stock price data
     :return: DataFrame with new temporal features
     """
-    # ✅ Ensure timestamp exists before processing
+    #  Ensure timestamp exists before processing
     if "timestamp" not in df.columns:
         raise ValueError("Error: 'timestamp' column is missing from the dataset! Check data preprocessing.")
 
-    # ✅ Ensure timestamp is in datetime format
+    # Ensure timestamp is in datetime format
     df['timestamp'] = pd.to_datetime(df['timestamp'], errors='coerce', utc=True)
 
-    df['hour'] = df['timestamp'].dt.hour  # Extract hour of the day
-    df['day_of_week'] = df['timestamp'].dt.dayofweek  # Extract day of the week
+    df['hour'] = df['timestamp'].dt.hour
+    df['day_of_week'] = df['timestamp'].dt.dayofweek
 
     # Moving average & volatility features
     df['rolling_mean_5'] = df['Close'].rolling(window=5).mean()
@@ -36,20 +36,20 @@ def add_temporal_features(df):
 
 
 if __name__ == "__main__":
-    # ✅ Get the correct file path
+    #  Get the correct file path
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     processed_data_path = os.path.join(base_dir, "data", "processed_data.csv")
     raw_data_path = os.path.join(base_dir, "data", "raw_data.csv")
     output_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")
 
-    # ✅ Ensure the processed file exists
+    #  Ensure the processed file exists
     if not os.path.exists(processed_data_path):
         raise FileNotFoundError(f"Error: {processed_data_path} not found. Run `utils/data_preprocessing.py` first.")
 
-    # ✅ Load and process data
+    #  Load and process data
     df = pd.read_csv(processed_data_path)
 
-    # ✅ If 'timestamp' is missing, reload from `raw_data.csv`
+    #  If 'timestamp' is missing, reload from `raw_data.csv`
     if "timestamp" not in df.columns:
         print("⚠️ Warning: 'timestamp' missing in processed data! Trying to reload from raw data...")
         if os.path.exists(raw_data_path):
@@ -64,6 +64,6 @@ if __name__ == "__main__":
 
     df = add_temporal_features(df)
 
-    # ✅ Save the fixed dataset
+    #  Save the fixed dataset
     df.to_csv(output_path, index=False)
     print(f"✅ Temporal features added successfully! Saved to {output_path}")

@@ -16,5 +16,5 @@ gunicorn
 joblib
 uvicorn
 fastapi
-pyyaml # For configuration files
-pytest # For unit testing
+pyyaml
+pytest

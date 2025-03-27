@@ -7,11 +7,11 @@ import joblib
 
 class TestAnomalyDetection(unittest.TestCase):
     def test_anomaly_detection_output(self):
-        # ✅ Load autoencoder model for proper function call
+        #  Load autoencoder model for proper function call
         autoencoder = tf.keras.models.load_model("../models/autoencoder.h5")
         test_data = np.random.rand(100, 5)  # Simulated test data
 
-        # ✅ Correct function call with model & data
+        #  Correct function call with model & data
         anomalies, mse = detect_anomalies(autoencoder, test_data, threshold=0.01)
 
         self.assertEqual(len(anomalies), 100)  # Ensure correct output shape

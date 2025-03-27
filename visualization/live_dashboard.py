@@ -7,24 +7,24 @@ import os
 import plotly.express as px
 import glob
 
-# === ✅ Setup for debugging ===
+# ===  Setup for debugging ===
 DEBUG = True  # Set to True to enable debugging information
 
-# === ✅ Paths ===
+# ===  Paths ===
 base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
-# === ✅ Sidebar model selector ===
+# ===  Sidebar model selector ===
 st.sidebar.title("⚙️ Settings")
 model_type = st.sidebar.selectbox("Select Model", ["Autoencoder", "LSTM Autoencoder"])
 
-# === ✅ Dynamic log path based on model type
+# ===  Dynamic log path based on model type
 log_file = os.path.join(base_dir, "logs",
                         "live_anomalies_lstm.csv" if model_type == "LSTM Autoencoder" else "live_anomalies.csv")
 
 st.sidebar.markdown(f"**📁 Log file:** `{os.path.basename(log_file)}`")
 
 
-# === ✅ Check if log files exist ===
+# ===  Check if log files exist ===
 if DEBUG:
     st.sidebar.subheader("🔍 Debug Information")
     # List all files in logs directory
@@ -71,7 +71,7 @@ if DEBUG:
             st.sidebar.success(f"Created sample data at {log_file}")
 
 
-# === ✅ Load model and scaler ===
+# ===  Load model and scaler ===
 @st.cache_resource
 def load_model_and_scaler(model_type):
     try:
@@ -100,7 +100,7 @@ def load_model_and_scaler(model_type):
 model, scaler = load_model_and_scaler(model_type)
 
 
-# === ✅ Load anomaly log data ===
+# === Load anomaly log data ===
 @st.cache_data(ttl=10)
 def load_log_data(file_path):
     try:
@@ -179,7 +179,7 @@ def load_log_data(file_path):
         return pd.DataFrame()
 
 
-# === ✅ Load and filter data
+# ===  Load and filter data
 df = load_log_data(log_file)
 
 # Handle empty dataframe
@@ -219,7 +219,7 @@ else:
     # Process actual data
     anomalies = df[df["is_anomaly"]]
 
-    # === ✅ UI
+    # ===  UI
     st.title("📈 Real-Time Financial Anomaly Detection Dashboard")
     st.markdown(f"Using model: **{model_type}**")
 
@@ -230,7 +230,7 @@ else:
         st.metric("⏱️ Last Update",
                   df["timestamp"].max().strftime('%Y-%m-%d %H:%M:%S') if not df.empty else "N/A")
 
-    # === ✅ Chart
+    # ===  Chart
     st.subheader("📊 Market Close Price with Anomalies")
     fig = px.line(df, x="timestamp", y="Close", color="symbol", title="Market Prices")
     if not anomalies.empty:
@@ -241,14 +241,14 @@ else:
         )
     st.plotly_chart(fig, use_container_width=True)
 
-    # === ✅ MSE Distribution
+    # ===  MSE Distribution
     st.subheader("📉 Reconstruction Error (MSE) Distribution")
     fig2 = px.histogram(df, x="mse", color="is_anomaly",
                         labels={"is_anomaly": "Is Anomaly"},
                         title="Distribution of Reconstruction Errors")
     st.plotly_chart(fig2, use_container_width=True)
 
-    # === ✅ Data preview
+    # ===  Data preview
     st.subheader("🧾 Recent Data Records")
     tab1, tab2 = st.tabs(["All Recent Data", "Anomalies Only"])
 

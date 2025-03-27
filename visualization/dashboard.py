@@ -12,7 +12,7 @@ def load_model_and_data():
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     model_path = os.path.join(base_dir, "models", "autoencoder.h5")
     scaler_path = os.path.join(base_dir, "models", "scaler.pkl")
-    data_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")  # ✅ Use correct file
+    data_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")
 
     if not os.path.exists(model_path):
         st.error("❌ Model not found. Run `models/anomaly_detection.py` first.")
@@ -44,7 +44,7 @@ def detect_anomalies(autoencoder, data_scaled, threshold=None):
     return anomalies, mse
 
 
-# 🌟 Streamlit UI
+#  Streamlit UI
 st.set_page_config(page_title="Anomaly Detection Dashboard", layout="wide")
 st.title("📈 Real-Time Financial Anomaly Detection")
 
@@ -74,11 +74,11 @@ if autoencoder is not None:
     )
     st.plotly_chart(fig, use_container_width=True)
 
-    # 📋 Show anomaly table
+    # Show anomaly table
     with st.expander("🧪 Detected Anomalies Table"):
         st.dataframe(original_data[original_data["Anomaly"] == 1].reset_index(drop=True))
 
-    # 📋 Preview all data
+    #  Preview all data
     with st.expander("📄 Preview Full Dataset"):
         st.dataframe(original_data.head(25))
 
@@ -91,7 +91,7 @@ if autoencoder is not None:
         else:
             st.warning("SHAP plot not found. Run `explanation_viz.py` first.")
 
-    # 📥 Export detected anomalies
+    # Export detected anomalies
     csv = original_data[original_data["Anomaly"] == 1].to_csv(index=False).encode("utf-8")
     st.download_button("⬇️ Download Anomalies CSV", csv, "anomalies.csv", "text/csv")
 

@@ -5,7 +5,7 @@ import joblib
 import tensorflow as tf
 import matplotlib
 
-matplotlib.use("TkAgg")  # ✅ Fixes PyCharm's Matplotlib backend issue
+matplotlib.use("TkAgg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
@@ -30,7 +30,7 @@ def load_model_and_data():
 
     original_data = df.copy()
 
-    # ✅ Use only the features the model was trained on
+    #  Use only the features the model was trained on
     features_used = scaler.feature_names_in_  # Automatically gets ["Open", "High", "Low", "Close", "Volume"]
     df_filtered = df[list(features_used)]
     data_scaled = scaler.transform(df_filtered)

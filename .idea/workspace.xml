@@ -7,8 +7,28 @@
     <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="new">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/live_anomalies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/logs/live_anomalies.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/live_anomalies_lstm.csv" beforeDir="false" afterPath="$PROJECT_DIR$/logs/live_anomalies_lstm.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/architecture.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/architecture.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/regulatory_compliance.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/regulatory_compliance.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/user_guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/user_guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/anomaly_detection.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/anomaly_detection.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/explainability.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/explainability.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/temporal_features.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/temporal_features.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/train_lstm.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/train_lstm.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/anomaly_detection_experiment.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/anomaly_detection_experiment.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/explainability_experiment.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/explainability_experiment.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/performance_analysis.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/performance_analysis.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/user_study_results.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/user_study_results.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/benchmark_latency.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/benchmark_latency.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/stream_data_lstm.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stream_data_lstm.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_explainability.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_explainability.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_integration.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_integration.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_models.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_streaming_scripts.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_streaming_scripts.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/data_preprocessing.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/data_preprocessing.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visualization/anomaly_viz.py" beforeDir="false" afterPath="$PROJECT_DIR$/visualization/anomaly_viz.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visualization/dashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/visualization/dashboard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visualization/live_dashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/visualization/live_dashboard.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -126,7 +146,7 @@
       <option name="presentableId" value="Default" />
       <updated>1741963266022</updated>
       <workItem from="1741963268823" duration="8954000" />
-      <workItem from="1742080055402" duration="28516000" />
+      <workItem from="1742080055402" duration="30865000" />
     </task>
     <task id="LOCAL-00001" summary="new">
       <option name="closed" value="true" />
@@ -168,7 +188,15 @@
       <option name="project" value="LOCAL" />
       <updated>1742926127629</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="new">
+      <option name="closed" value="true" />
+      <created>1742927405265</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1742927405265</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

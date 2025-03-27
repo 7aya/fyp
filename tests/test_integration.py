@@ -2,7 +2,7 @@ import os
 import requests
 import tensorflow as tf
 
-# ✅ Define absolute paths to avoid "file not found" errors
+#  Define absolute paths to avoid "file not found" errors
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MODEL_PATH = os.path.join(BASE_DIR, "models", "autoencoder.h5")
 API_URL = "http://127.0.0.1:5050/anomalies"  # Ensure API is running before testing

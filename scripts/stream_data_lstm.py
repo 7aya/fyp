@@ -11,32 +11,32 @@ from alpaca.data.requests import StockBarsRequest
 from alpaca.data.timeframe import TimeFrame
 import logging
 
-# === ✅ Logging ===
+# ===  Logging ===
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# === ✅ API Keys ===
+# ===  API Keys ===
 ALPACA_API_KEY = os.getenv("ALPACA_API_KEY") or "PK0RACKZT99K12C01NVX"
 ALPACA_SECRET_KEY = os.getenv("ALPACA_SECRET_KEY") or "C9SebfboAEHVOl6eELVNei0qU8ia7uxxFxQMsAAk"
 
-# === ✅ Parameters ===
+# ===  Parameters ===
 SYMBOLS = ["SPY", "AAPL", "MSFT"]
 POLL_INTERVAL = 60
-SEQUENCE_LENGTH = 10  # for LSTM sequences
+SEQUENCE_LENGTH = 10
 FEATURES = ["Open", "High", "Low", "Close", "Volume"]
 
-# === ✅ Paths ===
+# ===  Paths ===
 base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 model_path = os.path.join(base_dir, "models", "lstm_autoencoder.h5")
 scaler_path = os.path.join(base_dir, "models", "scaler_lstm.pkl")
 log_path = os.path.join(base_dir, "logs", "live_anomalies_lstm.csv")
 
-# === ✅ Load LSTM Model & Scaler ===
-logger.info("🧠 Loading LSTM model and scaler...")
+# === Load LSTM Model & Scaler ===
+logger.info(" Loading LSTM model and scaler...")
 model = tf.keras.models.load_model(model_path, compile=False)
 scaler = joblib.load(scaler_path)
 
-# === ✅ Alpaca client ===
+# ===  Alpaca client ===
 client = StockHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY)
 
 
@@ -95,7 +95,7 @@ def detect_anomaly(df):
         X_seq = np.expand_dims(X, axis=0)  # shape: (1, SEQ_LEN, features)
         reconstruction = model.predict(X_seq, verbose=0)
         mse = np.mean((X_seq - reconstruction) ** 2)
-        threshold = 0.1  # 🔧 can be tuned or dynamic
+        threshold = 0.1  # can be tuned or dynamic
         return mse > threshold, mse
     except Exception as e:
         logger.error(f"❌ Detection failed: {e}")
@@ -131,7 +131,7 @@ def handle_fallback(symbol, model_path, scaler_path, log_file):
 
 
 def main():
-    logger.info("🚀 LSTM Live Streaming Started")
+    logger.info(" LSTM Live Streaming Started")
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
 
     if not os.path.exists(log_path):

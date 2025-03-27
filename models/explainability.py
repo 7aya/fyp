@@ -18,7 +18,7 @@ def load_model_and_data():
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     model_path = os.path.join(base_dir, "models", "autoencoder.h5")
     scaler_path = os.path.join(base_dir, "models", "scaler.pkl")
-    data_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")  # ✅ Correct processed data
+    data_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")
 
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"Error: {model_path} not found. Run `models/anomaly_detection.py` first.")
@@ -29,11 +29,11 @@ def load_model_and_data():
     df = pd.read_csv(data_path)
     original_data = df.copy()
 
-    # ✅ Drop unnecessary columns (keep only the columns used during training)
-    columns_used_during_training = scaler.feature_names_in_  # ✅ Get feature names from the saved scaler
+    # Drop unnecessary columns (keep only the columns used during training)
+    columns_used_during_training = scaler.feature_names_in_
     df = df[columns_used_during_training]
 
-    # ✅ Ensure the feature order is the same as during training
+    # Ensure the feature order is the same as during training
     df = df[scaler.feature_names_in_]
 
     data_scaled = scaler.transform(df)
@@ -51,20 +51,20 @@ def explain_with_shap(autoencoder, data_scaled, original_data, scaler):
     """
     print("🔍 Generating SHAP explanations...")
 
-    # ✅ Check that scaler is defined
+    # Check that scaler is defined
     if scaler is None:
         raise ValueError("❌ Error: Scaler is not defined!")
 
-    # ✅ Ensure SHAP receives properly scaled data
+    #  Ensure SHAP receives properly scaled data
     explainer = shap.KernelExplainer(autoencoder.predict, data_scaled[:100])
     shap_values = explainer.shap_values(data_scaled[:5])
 
-    # ✅ Ensure proper shape
+    #  Ensure proper shape
     shap_values = np.array(shap_values)
     if shap_values.ndim == 3:
         shap_values = np.mean(shap_values, axis=1)
 
-    feature_names = original_data.columns[1:]  # Exclude timestamp
+    feature_names = original_data.columns[1:]
     df_scaled = pd.DataFrame(data_scaled[:5], columns=feature_names[: data_scaled.shape[1]])
 
     shap.summary_plot(shap_values, df_scaled)
