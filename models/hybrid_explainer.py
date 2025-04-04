@@ -6,18 +6,18 @@ SHAP (SHapley Additive exPlanations) and LIME (Local Interpretable Model-agnosti
 for interpreting anomaly detection results in financial time series data.
 """
 
-import numpy as np
-import pandas as pd
 import shap
-import os
-import sys
 import traceback
 import logging
 import tensorflow as tf
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+import streamlit as st
 
 # Setup logging
-logging.basicConfig(level=logging.INFO,
-                    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 # Try to import LIME with fallback
@@ -27,41 +27,6 @@ try:
 except ImportError:
     logger.warning("LIME not available. Will use simplified explanations.")
     LIME_AVAILABLE = False
-
-
-
-
-def prepare_visualization_data(hybrid_dict, feature_cols, min_visible_value=0.05):
-        """
-        Convert hybrid explanation dictionary into DataFrames for visualization.
-
-        Returns:
-            shap_df, lime_df, combined_df
-        """
-        shap_values = []
-        lime_values = []
-        combined_values = []
-
-        for feat in feature_cols:
-            data = hybrid_dict.get(feat, {"shap": 0.0, "lime": 0.0, "combined": 0.0})
-            shap_values.append({"Feature": feat, "Contribution": data.get("shap", 0.0)})
-            lime_values.append({"Feature": feat, "Contribution": data.get("lime", 0.0)})
-            combined_values.append({"Feature": feat, "Contribution": data.get("combined", 0.0)})
-
-        shap_df = pd.DataFrame(shap_values)
-        lime_df = pd.DataFrame(lime_values)
-        combined_df = pd.DataFrame(combined_values)
-
-        # Filter out very small contributions to improve clarity
-        shap_df = shap_df[shap_df["Contribution"].abs() >= min_visible_value]
-        lime_df = lime_df[lime_df["Contribution"].abs() >= min_visible_value]
-        combined_df = combined_df[combined_df["Contribution"].abs() >= min_visible_value]
-
-        shap_df = shap_df.sort_values(by="Contribution", key=lambda x: x.abs(), ascending=False)
-        lime_df = lime_df.sort_values(by="Contribution", key=lambda x: x.abs(), ascending=False)
-        combined_df = combined_df.sort_values(by="Contribution", key=lambda x: x.abs(), ascending=False)
-
-        return shap_df, lime_df, combined_df
 
 
 def create_prediction_function(model, scaler, expected_timesteps=None):
@@ -116,23 +81,13 @@ def _prepare_input(input_vector, expected_timesteps, model):
 
     If the model expects 3D input and expected_timesteps is provided,
     replicate the 2D input to form a sequence of shape (1, expected_timesteps, n_features).
-    If the input is provided as a DataFrame, convert it to a NumPy array first.
-
-    Returns:
-        NumPy array with appropriate shape.
+    Otherwise, return a 2D array.
     """
     if isinstance(input_vector, pd.Series):
         arr = input_vector.values.reshape(1, -1)
-    elif isinstance(input_vector, pd.DataFrame):
-        arr = input_vector.values
-        if arr.ndim == 1:
-            arr = arr.reshape(1, -1)
-        elif arr.ndim == 2 and arr.shape[0] != 1:
-            arr = arr.reshape(1, *arr.shape)
     else:
-        arr = np.array(input_vector)
-        if arr.ndim == 1:
-            arr = arr.reshape(1, -1)
+        arr = np.array(input_vector).reshape(1, -1)
+
     if len(model.input_shape) == 3:
         ts = expected_timesteps if expected_timesteps is not None else model.input_shape[1]
         if arr.ndim == 2:
@@ -143,48 +98,27 @@ def _prepare_input(input_vector, expected_timesteps, model):
 def generate_shap_values(model, scaler, input_vector, feature_names, num_samples=100, expected_timesteps=None):
     """
     Generate SHAP values for explaining an anomaly.
-
-    Parameters:
-        model: tf.keras.Model
-            The trained autoencoder model.
-        scaler: StandardScaler
-            The scaler used for preprocessing.
-        input_vector: pd.Series or np.ndarray
-            Feature values for the instance to explain.
-        feature_names: list
-            List of feature names.
-        num_samples: int, optional
-            Number of background samples to generate.
-        expected_timesteps: int or None, optional
-            For 3D models, the number of timesteps.
-
-    Returns:
-        shap_dict: dict
-            Dictionary of SHAP values per feature.
-        anomaly_score: float
-            The anomaly score (MSE).
     """
     try:
         input_array = _prepare_input(input_vector, expected_timesteps, model)
         predict_fn = create_prediction_function(model, scaler, expected_timesteps)
-        # For explanation, use a representative vector:
-        if input_array.ndim == 3:
-            representative = input_array[0, 0, :].reshape(1, -1)
-        else:
-            representative = input_array
-        std_values = np.maximum(np.abs(representative[0]) * 0.1, 0.01)
+
+        # Use first timestep for SHAP explanation if input is 3D
+        base = input_array[0, 0, :] if input_array.ndim == 3 else input_array[0]
+
+        std_values = np.maximum(np.abs(base) * 0.1, 0.01)
         background_data = np.zeros((num_samples, len(feature_names)))
         for i in range(len(feature_names)):
-            background_data[:, i] = np.random.normal(representative[0, i] if representative.ndim==2 else representative[0, i],
-                                                      std_values[i], num_samples)
+            background_data[:, i] = np.random.normal(base[i], std_values[i], num_samples)
+
         explainer = shap.KernelExplainer(predict_fn, background_data)
-        shap_values = explainer.shap_values(representative, nsamples=100)
+        shap_values = explainer.shap_values(base.reshape(1, -1), nsamples=100)
         anomaly_score = float(predict_fn(input_array)[0])
-        if representative.ndim == 2:
-            shap_vals = shap_values[0]
-        else:
-            shap_vals = shap_values[0][0]
+
+        # Safely flatten shap values and map to features
+        shap_vals = np.array(shap_values).flatten()
         shap_dict = {feature: float(shap_vals[i]) for i, feature in enumerate(feature_names)}
+
         return shap_dict, anomaly_score
     except Exception as e:
         logger.error(f"Error generating SHAP values: {str(e)}")
@@ -193,54 +127,36 @@ def generate_shap_values(model, scaler, input_vector, feature_names, num_samples
         return empty_dict, 0.0
 
 
+
 def generate_lime_values(model, scaler, input_vector, feature_names, num_samples=5000, expected_timesteps=None):
-    """
-    Generate LIME explanations for an anomaly.
 
-    Parameters:
-        model: tf.keras.Model
-            The trained autoencoder model.
-        scaler: StandardScaler
-            The scaler used for preprocessing.
-        input_vector: pd.Series or np.ndarray
-            Feature values for the instance to explain.
-        feature_names: list
-            List of feature names.
-        num_samples: int, optional
-            Number of samples for LIME explanation.
-        expected_timesteps: int or None, optional
-            For 3D models, the number of timesteps.
-
-    Returns:
-        lime_dict: dict
-            Dictionary of LIME values per feature.
-    """
     if not LIME_AVAILABLE:
         return {feature: 0.0 for feature in feature_names}
     try:
         input_array = _prepare_input(input_vector, expected_timesteps, model)
         predict_fn = create_prediction_function(model, scaler, expected_timesteps)
-        if input_array.ndim == 3:
-            representative = input_array[0, 0, :].reshape(1, -1)
-        else:
-            representative = input_array
-        std_values = np.maximum(np.abs(representative[0]) * 0.1, 0.01)
+
+        base = input_array[0, 0, :] if input_array.ndim == 3 else input_array[0]
+
+        std_values = np.maximum(np.abs(base) * 0.1, 0.01)
         background_data = np.zeros((num_samples, len(feature_names)))
         for i in range(len(feature_names)):
-            background_data[:, i] = np.random.normal(representative[0, i] if representative.ndim==2 else representative[0, i],
-                                                      std_values[i], num_samples)
+            background_data[:, i] = np.random.normal(base[i], std_values[i], num_samples)
+
         lime_explainer = lime_tabular.LimeTabularExplainer(
             background_data,
             feature_names=feature_names,
             mode="regression",
             discretize_continuous=False
         )
+
         lime_exp = lime_explainer.explain_instance(
-            representative[0],
+            base,
             predict_fn,
             num_features=len(feature_names),
             num_samples=num_samples
         )
+
         lime_explanation = lime_exp.as_list()
         lime_dict = {}
         for feature, weight in lime_explanation:
@@ -291,36 +207,9 @@ def combine_explanations(shap_dict, lime_dict, feature_names, combine_method="we
 
 
 def generate_shap_lime_hybrid(model, scaler, input_vector, feature_names, combine_method="weighted_average", expected_timesteps=None):
-    """
-    Generate hybrid explanations combining SHAP and LIME.
-
-    Parameters:
-        model: tf.keras.Model
-            The trained autoencoder model.
-        scaler: StandardScaler
-            The scaler used for preprocessing.
-        input_vector: pd.Series, DataFrame, or np.ndarray
-            Feature values for the instance to explain.
-        feature_names: list
-            List of feature names.
-        combine_method: str, optional
-            Method to combine explanations.
-        expected_timesteps: int or None, optional
-            For models expecting 3D input, the number of timesteps (e.g., 10).
-
-    Returns:
-        result: dict
-            Dictionary with combined explanations and metadata.
-    """
     try:
-        shap_dict, anomaly_score = generate_shap_values(
-            model, scaler, input_vector, feature_names, expected_timesteps=expected_timesteps
-        )
-
-        lime_dict = generate_lime_values(
-            model, scaler, input_vector, feature_names, expected_timesteps=expected_timesteps
-        )
-
+        shap_dict, anomaly_score = generate_shap_values(model, scaler, input_vector, feature_names, expected_timesteps=expected_timesteps)
+        lime_dict = generate_lime_values(model, scaler, input_vector, feature_names, expected_timesteps=expected_timesteps)
         combined_dict = combine_explanations(shap_dict, lime_dict, feature_names, combine_method)
         result = {
             "_meta": {
@@ -348,7 +237,6 @@ def generate_shap_lime_hybrid(model, scaler, input_vector, feature_names, combin
         for feature in feature_names:
             error_result[feature] = {"shap": 0.0, "lime": 0.0, "combined": 0.0}
         return error_result
-
 
 def _test():
     """Test the explainer with dummy data for both 2D and 3D models."""
@@ -391,12 +279,9 @@ def _test():
         print("2D model test successful!")
         print(result_2d)
 
-        # For 3D model, simulate an input as a DataFrame with shape (10, 5)
-        sequence = np.tile(input_vector.values, (timesteps, 1))  # shape (10, 5)
-        sequence_df = pd.DataFrame(sequence, columns=feature_names)
-
+        # Test with 3D model (pass expected_timesteps)
         print("\nTesting with 3D model...")
-        result_3d = generate_shap_lime_hybrid(test_model_3d, test_scaler, sequence_df, feature_names, expected_timesteps=timesteps)
+        result_3d = generate_shap_lime_hybrid(test_model_3d, test_scaler, input_vector, feature_names, expected_timesteps=timesteps)
         print("3D model test successful!")
         print(result_3d)
 
@@ -406,7 +291,58 @@ def _test():
         print(traceback.format_exc())
         return False
 
-__all__ = ["generate_shap_lime_hybrid", "prepare_visualization_data"]
+
+def compute_temporal_shap_sequence(model, scaler, input_vector, feature_names, timesteps=10):
+    try:
+        # Step 1: Replicate the input vector to form a sequence (10 timesteps)
+        reshaped_seq = np.tile(input_vector.reshape(1, -1), (timesteps, 1))  # (10, 5)
+
+        # Step 2: Scale it
+        scaled_seq = scaler.transform(reshaped_seq)  # (10, 5)
+
+        # Step 3: Explain each timestep individually using SHAP (2D explainer)
+        shap_vals = []
+        for i in range(timesteps):
+            background_data = scaled_seq.copy()
+            explainer = shap.KernelExplainer(lambda x: model(np.tile(x[:, np.newaxis, :], (1, timesteps, 1))).numpy().mean(axis=(1, 2)),
+                                             background_data)
+            shap_val = explainer.shap_values(scaled_seq[i].reshape(1, -1), nsamples=100)[0]
+            shap_vals.append(shap_val)
+
+        # Final shape: (timesteps, features)
+        return np.array(shap_vals)
+
+    except Exception as e:
+        logger.error(f"🔥 SHAP sequence error: {str(e)}")
+        logger.error(traceback.format_exc())
+        return np.zeros((timesteps, len(feature_names)))
+
+
+def plot_temporal_shap_heatmap(shap_values_sequence, feature_names, timestamps):
+    if isinstance(shap_values_sequence, list):
+        shap_values_sequence = np.array(shap_values_sequence)
+
+    if shap_values_sequence.ndim == 3:
+        shap_values_sequence = shap_values_sequence[0]
+
+    df = pd.DataFrame(shap_values_sequence, columns=feature_names)
+    df["timestamp"] = timestamps
+    df = df.set_index("timestamp")
+
+    fig, ax = plt.subplots(figsize=(10, 4))
+    sns.heatmap(df.T, cmap="coolwarm", center=0, ax=ax, cbar_kws={'label': 'SHAP Value'})
+    ax.set_title("Temporal SHAP Heatmap")
+    ax.set_xlabel("Time")
+    ax.set_ylabel("Feature")
+    st.pyplot(fig)
+
+
+__all__ = [
+    "generate_shap_lime_hybrid",
+    "compute_temporal_shap_sequence",
+    "plot_temporal_shap_heatmap",
+]
 
 if __name__ == "__main__":
     _test()
+

@@ -130,20 +130,33 @@ def fetch_latest_bars():
 
 def detect_anomaly(data_df):
     """
-    Detect if the given data contains anomalies using the trained autoencoder.
+    Detect anomalies using ensemble of Dense and LSTM autoencoders with adaptive thresholding.
     """
     try:
-        X = scaler.transform(data_df[FEATURE_COLUMNS])
-        reconstruction = model.predict(X, verbose=0)  # Suppress prediction messages
-        mse = np.mean((X - reconstruction) ** 2, axis=1)
-        threshold = np.percentile(mse, 95)
-        is_anomaly = mse > threshold
+        # Load secondary model and scaler
+        lstm_model_path = os.path.join(base_dir, "models", "lstm_autoencoder.h5")
+        lstm_scaler_path = os.path.join(base_dir, "models", "scaler_lstm.pkl")
+        model_lstm = tf.keras.models.load_model(lstm_model_path, compile=False)
+        scaler_lstm = joblib.load(lstm_scaler_path)
+
+        # Compute ensemble score
+        input_data = data_df[FEATURE_COLUMNS].values
+        mse = compute_ensemble_anomaly_score(input_data, scaler, model, scaler_lstm, model_lstm)
+
+        # Convert to DataFrame to apply adaptive threshold
+        mse_series = pd.Series(mse)
+        threshold_series = compute_adaptive_threshold(mse_series)
+        threshold_series = threshold_series.bfill()
+
+        # Compare each MSE to its corresponding threshold
+        is_anomaly = mse > threshold_series
+
         return is_anomaly, mse
+
     except Exception as e:
-        logger.error(f"❌ Anomaly detection error: {e}")
+        logger.error(f"❌ Ensemble anomaly detection error: {e}")
         return np.zeros(len(data_df), dtype=bool), np.zeros(len(data_df))
 
-# At the bottom of stream_data.py and stream_data_lstm.py
 
 def handle_fallback(symbol, model_path, scaler_path, log_file):
     """
@@ -170,6 +183,37 @@ def handle_fallback(symbol, model_path, scaler_path, log_file):
 
     df.to_csv(log_file, mode="a", header=not os.path.exists(log_file), index=False)
     return df
+
+def compute_ensemble_anomaly_score(input_data, scaler_dense, model_dense, scaler_lstm, model_lstm, timesteps=10):
+    """
+    Compute an ensemble anomaly score by combining Dense and LSTM Autoencoder outputs.
+    """
+    # ---- Preprocess for Dense ----
+    scaled_dense = scaler_dense.transform(input_data)
+    mse_dense = np.mean(np.square(model_dense.predict(scaled_dense, verbose=0) - scaled_dense), axis=1)
+
+    # ---- Preprocess for LSTM ----
+    # Reshape to 3D: (batch, timesteps, features)
+    batch_size, n_features = input_data.shape
+    seq_lstm = np.tile(input_data, (1, timesteps)).reshape(batch_size, timesteps, n_features)
+    flat_seq = seq_lstm.reshape(-1, n_features)
+    scaled_lstm_flat = scaler_lstm.transform(flat_seq)
+    scaled_lstm = scaled_lstm_flat.reshape(batch_size, timesteps, n_features)
+    mse_lstm = np.mean(np.square(model_lstm.predict(scaled_lstm, verbose=0) - scaled_lstm), axis=(1, 2))
+
+    # ---- Combine Anomaly Scores ----
+    # Weighted average (can tune weights later)
+    ensemble_score = 0.5 * mse_dense + 0.5 * mse_lstm
+    return ensemble_score
+
+def compute_adaptive_threshold(mse_series, window_size=50, multiplier=3):
+    """
+    Computes an adaptive threshold using rolling statistics.
+    """
+    rolling_mean = mse_series.rolling(window=window_size).mean()
+    rolling_std = mse_series.rolling(window=window_size).std()
+    adaptive_threshold = rolling_mean + multiplier * rolling_std
+    return adaptive_threshold
 
 
 def main():

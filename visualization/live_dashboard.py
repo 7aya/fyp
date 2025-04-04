@@ -7,6 +7,8 @@ import joblib
 import tensorflow as tf
 import plotly.express as px
 import streamlit as st
+# Add parent directory to path to allow imports
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from models.train_lstm import model, scaler
 
@@ -17,12 +19,14 @@ st.set_page_config(
     layout="wide"
 )
 
-# Add parent directory to path to allow imports
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 # Try to import the hybrid explainer
 try:
-    from models.hybrid_explainer import generate_shap_lime_hybrid
+    from models.hybrid_explainer import (
+        generate_shap_lime_hybrid,
+        compute_temporal_shap_sequence,
+        plot_temporal_shap_heatmap,
+    )
 except ImportError:
     st.error("❌ Could not import hybrid_explainer. Make sure the file exists in the models directory.")
 
@@ -31,6 +35,7 @@ base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEBUG = True
 VERBOSE_DEBUG = True  # Set to True for extreme debugging
 feature_cols = ["Open", "High", "Low", "Close", "Volume"]
+
 
 def classify_anomaly_score(score):
     """Classify anomaly score into a human-friendly tier."""
@@ -41,12 +46,14 @@ def classify_anomaly_score(score):
     else:
         return "High"
 
+
 def highlight_top_contributor(combined_df):
     """Return a short summary highlighting the top feature contributor."""
     if combined_df.empty:
         return "No dominant contributing feature found."
     top_row = combined_df.iloc[0]
     return f"**{top_row['Feature']}** was the strongest contributor to this anomaly."
+
 
 def export_explanation_to_pdf(shap_df, lime_df, combined_df, explanation_text, filename="explanation_summary.pdf"):
     """Export explanation content as a 1-pager (placeholder — actual PDF logic can be added with ReportLab or WeasyPrint)."""
@@ -62,6 +69,7 @@ def export_explanation_to_pdf(shap_df, lime_df, combined_df, explanation_text, f
         f.write("Combined Values:\n")
         f.write(combined_df.to_string(index=False))
     return pdf_path
+
 
 # ========= Utility Functions =========
 
@@ -679,7 +687,7 @@ except Exception as e:
     if DEBUG:
         st.code(traceback.format_exc())
 
-tab1, tab2, tab3 = st.tabs(["All Recent Data", "Anomalies Only", "🔎 Explain Anomaly"])
+tab1, tab2, tab3, tab4 = st.tabs(["All Recent Data", "Anomalies Only", "🔎 Explain Anomaly", "📆 Temporal SHAP Heatmap"])
 with tab1:
     st.dataframe(df.sort_values(by="timestamp", ascending=False).head(10), use_container_width=True)
 with tab2:
@@ -781,12 +789,7 @@ with tab3:
                         summary_text = highlight_top_contributor(combined_df)
                         st.success(summary_text)
 
-                        if st.button("📄 Export Explanation to PDF"):
-                            pdf_path = export_explanation_to_pdf(shap_df, lime_df, combined_df, summary_text)
-                            st.success(f"PDF exported to: {pdf_path}")
-                            with open(pdf_path, "rb") as file:
-                                st.download_button(label="⬇️ Download PDF", data=file,
-                                                   file_name="anomaly_explanation.pdf")
+
 
                 except Exception as e:
                     st.error(f"❌ Error generating explanation: {str(e)}")
@@ -797,6 +800,30 @@ with tab3:
             st.info("Hybrid explainer module not loaded correctly. Please check the models/hybrid_explainer.py file.")
         else:
             st.info("No anomalies available to explain.")
+
+    with tab4:
+        st.header("📆 Temporal SHAP Heatmap")
+
+        if model_type == "LSTM Autoencoder" and not anomalies.empty:
+            try:
+                from models.hybrid_explainer import compute_temporal_shap_sequence, plot_temporal_shap_heatmap
+
+                # Get feature vector from first anomaly
+                input_vector = anomalies.iloc[0][feature_cols].values
+
+                # Generate SHAP sequence
+                shap_seq = compute_temporal_shap_sequence(model, scaler, input_vector, feature_cols, timesteps=10)
+
+                # Generate dummy timestamps
+                timestamps = pd.date_range(end=anomalies.iloc[0]["timestamp"], periods=10, freq="min")
+
+                # Plot
+                plot_temporal_shap_heatmap(shap_seq, feature_cols, timestamps)
+
+            except Exception as e:
+                st.error(f"Failed to render SHAP heatmap: {e}")
+        else:
+            st.info("Temporal SHAP heatmap is only available for the LSTM Autoencoder and when anomalies exist.")
 
 st.success("✅ Dashboard Loaded")
 
