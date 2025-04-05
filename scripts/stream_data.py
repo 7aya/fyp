@@ -10,31 +10,33 @@ from alpaca.data.timeframe import TimeFrame
 from datetime import datetime, timedelta
 from dateutil import tz
 import logging
+import timeit
 
-# === ✅ Configure logging ===
+
+# === Configure logging ===
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# === ✅ Alpaca API Credentials ===
+# === Alpaca API Credentials ===
 ALPACA_API_KEY = os.getenv("ALPACA_API_KEY") or "PK0RACKZT99K12C01NVX"
 ALPACA_SECRET_KEY = os.getenv("ALPACA_SECRET_KEY") or "C9SebfboAEHVOl6eELVNei0qU8ia7uxxFxQMsAAk"
 
-# === ✅ Symbol and polling interval ===
+# ===  Symbol and polling interval ===
 SYMBOLS = ["SPY", "AAPL", "MSFT", "AMZN"]  # Multiple symbols for better demo
 POLL_INTERVAL = 60  # seconds
 LOOKBACK_MINUTES = 60  # Look back further for data
 
-# === ✅ Features used for anomaly detection ===
+# === Features used for anomaly detection ===
 FEATURE_COLUMNS = ["Open", "High", "Low", "Close", "Volume"]
 
-# === ✅ Setup paths ===
+# === Setup paths ===
 base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 model_path = os.path.join(base_dir, "models", "autoencoder.h5")
 scaler_path = os.path.join(base_dir, "models", "scaler.pkl")
 log_path = os.path.join(base_dir, "logs", "live_anomalies.csv")
 
 
-# === ✅ Fallback to sample data if market is closed ===
+# === Fallback to sample data if market is closed ===
 def get_sample_data():
     """Generate sample data when market is closed for demonstration"""
     logger.info("📊 Generating sample data for demonstration")
@@ -52,7 +54,7 @@ def get_sample_data():
     return sample
 
 
-# === ✅ Check if market is open ===
+# ===  Check if market is open ===
 def is_market_open():
     """Check if the US market is currently open"""
     now = datetime.now(tz=tz.gettz("America/New_York"))
@@ -65,12 +67,12 @@ def is_market_open():
 
 
 try:
-    # === ✅ Load trained model and scaler ===
+    # ===  Load trained model and scaler ===
     logger.info("🧠 Loading model and scaler")
     model = tf.keras.models.load_model(model_path)
     scaler = joblib.load(scaler_path)
 
-    # === ✅ Alpaca Client (IEX feed for free-tier accounts) ===
+    # ===  Alpaca Client (IEX feed for free-tier accounts) ===
     client = StockHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY)
     logger.info("🔑 Alpaca client initialized")
 
@@ -97,7 +99,7 @@ def fetch_latest_bars():
             timeframe=TimeFrame.Minute,
             start=start,
             end=now,
-            feed="iex"  # ✅ IEX feed (allowed in free tier)
+            feed="iex"  #  IEX feed (allowed in free tier)
         )
 
         bars_df = client.get_stock_bars(request).df
@@ -131,6 +133,7 @@ def fetch_latest_bars():
 def detect_anomaly(data_df):
     """
     Detect anomalies using ensemble of Dense and LSTM autoencoders with adaptive thresholding.
+    Also computes a risk score for each prediction.
     """
     try:
         # Load secondary model and scaler
@@ -151,12 +154,18 @@ def detect_anomaly(data_df):
         # Compare each MSE to its corresponding threshold
         is_anomaly = mse > threshold_series
 
-        return is_anomaly, mse
+        # Compute risk scores
+        risk_scores = [compute_risk_score(m, t) for m, t in zip(mse, threshold_series)]
+
+        return is_anomaly, mse, risk_scores
 
     except Exception as e:
         logger.error(f"❌ Ensemble anomaly detection error: {e}")
-        return np.zeros(len(data_df), dtype=bool), np.zeros(len(data_df))
-
+        return (
+            np.zeros(len(data_df), dtype=bool),
+            np.zeros(len(data_df)),
+            np.zeros(len(data_df))
+        )
 
 def handle_fallback(symbol, model_path, scaler_path, log_file):
     """
@@ -216,23 +225,102 @@ def compute_adaptive_threshold(mse_series, window_size=50, multiplier=3):
     return adaptive_threshold
 
 
+def compute_risk_score(mse, threshold):
+    """
+    Compute a risk score based on how much the MSE exceeds the threshold.
+    Score is between 0 (not risky) and 1+ (very risky).
+    """
+    score = (mse - threshold) / threshold
+    return max(score, 0.0)
+
+
+def detect_model_drift(mse_series, window_size=100, drift_threshold=1.5):
+    """
+    Detects drift in anomaly scores by comparing the current mean to historical mean.
+
+    Returns True if drift is detected.
+    """
+    if len(mse_series) < window_size * 2:
+        return False  # Not enough data
+
+    historical = mse_series[-2 * window_size:-window_size]
+    recent = mse_series[-window_size:]
+
+    mean_historical = np.mean(historical)
+    mean_recent = np.mean(recent)
+
+    if mean_historical == 0:
+        return False
+
+    drift_ratio = mean_recent / mean_historical
+    logger.info(f"📈 Drift check: recent/historical MSE = {drift_ratio:.2f}")
+
+    return drift_ratio > drift_threshold
+
+
+def inject_synthetic_anomalies(df, injection_ratio=0.05, magnitude=3.0):
+    """
+    Injects synthetic anomalies into a DataFrame by modifying 'Close' or 'Volume'.
+    Adds a new column 'is_injected_anomaly'.
+
+    Args:
+        df (pd.DataFrame): Stock data.
+        injection_ratio (float): Proportion of rows to modify.
+        magnitude (float): Scale of anomaly.
+
+    Returns:
+        pd.DataFrame: Modified DataFrame with anomalies and ground truth.
+    """
+    df = df.copy()
+    df["is_injected_anomaly"] = 0
+    n_inject = max(1, int(len(df) * injection_ratio))
+    inject_indices = np.random.choice(df.index, size=n_inject, replace=False)
+
+    for idx in inject_indices:
+        col_to_modify = np.random.choice(["Close", "Volume"])
+        original = df.at[idx, col_to_modify]
+        df.at[idx, col_to_modify] = original * magnitude
+        df.at[idx, "is_injected_anomaly"] = 1
+
+    return df
+
+
 def main():
     logger.info("🚀 Alpaca Streaming Started")
+    total_processed = 0
+    total_anomalies = 0
+    total_latency = 0
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
+
 
     # Write headers if log doesn't exist
     if not os.path.exists(log_path):
         with open(log_path, "w") as f:
-            f.write("timestamp,symbol,Open,High,Low,Close,Volume,is_anomaly,mse\n")
+            f.write("timestamp,symbol,Open,High,Low,Close,Volume,is_anomaly,mse,risk_score\n")
 
     # Main loop
     while True:
         try:
             df = fetch_latest_bars()
             if df is not None and not df.empty:
-                is_anomaly, mse = detect_anomaly(df[FEATURE_COLUMNS])
+                start_time = timeit.default_timer()
+
+                is_anomaly, mse, risk_scores = detect_anomaly(df[FEATURE_COLUMNS])
                 df["is_anomaly"] = is_anomaly
                 df["mse"] = mse
+                df["risk_score"] = risk_scores
+
+                elapsed = timeit.default_timer() - start_time
+                total_latency += elapsed
+                total_processed += len(df)
+                total_anomalies += df["is_anomaly"].sum()
+
+                # Optional: log throughput & latency every 5 loops
+                if total_processed % (5 * len(SYMBOLS)) == 0:
+                    avg_latency = total_latency / total_processed
+                    anomaly_rate = total_anomalies / total_processed * 100
+                    logger.info(
+                        f"📊 Avg Latency: {avg_latency:.4f}s | Anomaly Rate: {anomaly_rate:.2f}% | Throughput: {total_processed} bars")
 
                 # Save results to log
                 df.to_csv(log_path, mode="a", index=False, header=False)
@@ -243,6 +331,11 @@ def main():
                     for _, row in anomalies.iterrows():
                         logger.info(
                             f"⚠️ ANOMALY DETECTED: {row['symbol']} at {row['timestamp']} | MSE: {row['mse']:.6f}")
+                        # Optional: Detect drift and log it
+                        if detect_model_drift(pd.Series(mse)):
+                            logger.warning("⚠️ Model drift detected! Consider retraining.")
+                            # Optionally trigger a script or raise an alert
+
                 else:
                     logger.info(f"✅ Processed {len(df)} bars. No anomalies detected.")
             else:

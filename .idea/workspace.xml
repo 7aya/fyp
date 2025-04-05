@@ -4,15 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="adding shap/lime">
-      <change afterPath="$PROJECT_DIR$/models/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/ensemble_detector.py" afterDir="false" />
+    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="ensemble model and adaptive threshold">
+      <change afterPath="$PROJECT_DIR$/data/sample_clean_data.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/sample_with_anomalies.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/evaluate_explanations.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/evaluate_models.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/inject_synthetic_anomalies.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/test_with_synthetic_data.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/live_anomalies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/logs/live_anomalies.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/hybrid_explainer.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/hybrid_explainer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/lstm_autoencoder.h5" beforeDir="false" afterPath="$PROJECT_DIR$/models/lstm_autoencoder.h5" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/stream_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stream_data.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/visualization/live_dashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/visualization/live_dashboard.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,6 +57,7 @@
     "Python tests.Python tests in test_models.py.executor": "Run",
     "Python tests.Python tests in test_performance.py.executor": "Run",
     "Python tests.Python tests in test_streaming_scripts.py.executor": "Run",
+    "Python tests.Python tests in test_with_synthetic_data.py.executor": "Run",
     "Python..streamlit_app_runner.executor": "Run",
     "Python.anomaly_detection.executor": "Run",
     "Python.anomaly_viz.executor": "Run",
@@ -65,11 +67,14 @@
     "Python.dashboard.executor": "Run",
     "Python.data_preprocessing.executor": "Run",
     "Python.ensemble_detector.executor": "Run",
+    "Python.evaluate_explanations.executor": "Run",
+    "Python.evaluate_models.executor": "Run",
     "Python.evaluation.executor": "Run",
     "Python.explainability.executor": "Run",
     "Python.explainability_lime.executor": "Run",
     "Python.explanation_viz.executor": "Run",
     "Python.hybrid_explainer.executor": "Run",
+    "Python.inject_synthetic_anomalies.executor": "Run",
     "Python.live_dashboard.executor": "Run",
     "Python.main.executor": "Run",
     "Python.performance_monitor.executor": "Run",
@@ -92,6 +97,11 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/data" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="api" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="fyp" />
@@ -138,7 +148,7 @@
       <option name="presentableId" value="Default" />
       <updated>1741963266022</updated>
       <workItem from="1741963268823" duration="8954000" />
-      <workItem from="1742080055402" duration="73705000" />
+      <workItem from="1742080055402" duration="77649000" />
     </task>
     <task id="LOCAL-00001" summary="new">
       <option name="closed" value="true" />
@@ -204,7 +214,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743696316189</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="ensemble model and adaptive threshold">
+      <option name="closed" value="true" />
+      <created>1743785498779</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1743785498779</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -225,7 +243,8 @@
     <MESSAGE value="new" />
     <MESSAGE value="adding comments" />
     <MESSAGE value="adding shap/lime" />
-    <option name="LAST_COMMIT_MESSAGE" value="adding shap/lime" />
+    <MESSAGE value="ensemble model and adaptive threshold" />
+    <option name="LAST_COMMIT_MESSAGE" value="ensemble model and adaptive threshold" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -248,28 +267,31 @@
     </breakpoint-manager>
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/fyp$main.coverage" NAME="main Coverage Results" MODIFIED="1742079889672" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/fyp$data_preprocessing.coverage" NAME="data_preprocessing Coverage Results" MODIFIED="1742219563731" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
     <SUITE FILE_PATH="coverage/fyp$dashboard.coverage" NAME="dashboard Coverage Results" MODIFIED="1742851867118" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
     <SUITE FILE_PATH="coverage/fyp$hybrid_explainer.coverage" NAME="hybrid_explainer Coverage Results" MODIFIED="1743783547941" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
-    <SUITE FILE_PATH="coverage/fyp$_streamlit_app_runner.coverage" NAME=".streamlit_app_runner Coverage Results" MODIFIED="1743693900080" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/fyp$ensemble_detector.coverage" NAME="ensemble_detector Coverage Results" MODIFIED="1743784223614" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
-    <SUITE FILE_PATH="coverage/fyp$explanation_viz.coverage" NAME="explanation_viz Coverage Results" MODIFIED="1742756778751" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
     <SUITE FILE_PATH="coverage/fyp$benchmark_latency.coverage" NAME="benchmark_latency Coverage Results" MODIFIED="1742910949666" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/fyp$anomaly_viz.coverage" NAME="anomaly_viz Coverage Results" MODIFIED="1742756135972" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
-    <SUITE FILE_PATH="coverage/fyp$benchmark.coverage" NAME="benchmark Coverage Results" MODIFIED="1742219341340" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/fyp$explainability_lime.coverage" NAME="explainability_lime Coverage Results" MODIFIED="1743090916583" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
-    <SUITE FILE_PATH="coverage/fyp$stream_data.coverage" NAME="stream_data Coverage Results" MODIFIED="1743785469130" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/fyp$explainability.coverage" NAME="explainability Coverage Results" MODIFIED="1742222669145" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
+    <SUITE FILE_PATH="coverage/fyp$stream_data.coverage" NAME="stream_data Coverage Results" MODIFIED="1743861289846" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/fyp$performance_monitor.coverage" NAME="performance_monitor Coverage Results" MODIFIED="1742223037653" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
     <SUITE FILE_PATH="coverage/fyp$train_lstm.coverage" NAME="train_lstm Coverage Results" MODIFIED="1742848686598" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
-    <SUITE FILE_PATH="coverage/fyp$temporal_features.coverage" NAME="temporal_features Coverage Results" MODIFIED="1742219327992" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$live_dashboard.coverage" NAME="live_dashboard Coverage Results" MODIFIED="1743777285465" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
-    <SUITE FILE_PATH="coverage/fyp$stream_data_lstm.coverage" NAME="stream_data_lstm Coverage Results" MODIFIED="1742926013060" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/fyp$.coverage" NAME=" Coverage Results" MODIFIED="1743093404036" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tests" />
+    <SUITE FILE_PATH="coverage/fyp$evaluate_models.coverage" NAME="evaluate_models Coverage Results" MODIFIED="1743859608331" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/fyp$.coverage" NAME=" Coverage Results" MODIFIED="1743861535349" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/fyp$evaluation.coverage" NAME="evaluation Coverage Results" MODIFIED="1742219572226" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
     <SUITE FILE_PATH="coverage/fyp$anomaly_detection.coverage" NAME="anomaly_detection Coverage Results" MODIFIED="1742754453842" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$temp.coverage" NAME="temp Coverage Results" MODIFIED="1742909494498" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
+    <SUITE FILE_PATH="coverage/fyp$data_preprocessing.coverage" NAME="data_preprocessing Coverage Results" MODIFIED="1742219563731" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
+    <SUITE FILE_PATH="coverage/fyp$main.coverage" NAME="main Coverage Results" MODIFIED="1742079889672" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/fyp$_streamlit_app_runner.coverage" NAME=".streamlit_app_runner Coverage Results" MODIFIED="1743693900080" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/fyp$ensemble_detector.coverage" NAME="ensemble_detector Coverage Results" MODIFIED="1743784223614" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
+    <SUITE FILE_PATH="coverage/fyp$explanation_viz.coverage" NAME="explanation_viz Coverage Results" MODIFIED="1742756778751" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
+    <SUITE FILE_PATH="coverage/fyp$anomaly_viz.coverage" NAME="anomaly_viz Coverage Results" MODIFIED="1742756135972" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
+    <SUITE FILE_PATH="coverage/fyp$benchmark.coverage" NAME="benchmark Coverage Results" MODIFIED="1742219341340" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/fyp$explainability_lime.coverage" NAME="explainability_lime Coverage Results" MODIFIED="1743090916583" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
+    <SUITE FILE_PATH="coverage/fyp$explainability.coverage" NAME="explainability Coverage Results" MODIFIED="1742222669145" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
+    <SUITE FILE_PATH="coverage/fyp$inject_synthetic_anomalies.coverage" NAME="inject_synthetic_anomalies Coverage Results" MODIFIED="1743861527744" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/fyp$temporal_features.coverage" NAME="temporal_features Coverage Results" MODIFIED="1742219327992" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
+    <SUITE FILE_PATH="coverage/fyp$evaluate_explanations.coverage" NAME="evaluate_explanations Coverage Results" MODIFIED="1743861069036" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/fyp$stream_data_lstm.coverage" NAME="stream_data_lstm Coverage Results" MODIFIED="1742926013060" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/fyp$api.coverage" NAME="api Coverage Results" MODIFIED="1743528223195" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
