@@ -4,20 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="Explanation Evaluation Metrics and Synthetic Anomaly Injection for Controlled Testing">
-      <change afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.streamlit_app_runner.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LICENSE" beforeDir="false" />
+    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="cleanup files and organisation">
       <change beforePath="$PROJECT_DIR$/logs/live_anomalies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/logs/live_anomalies.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/user_study_results.ipynb" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/evaluate_explanations.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/evaluate_models.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/evaluate_models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/setup.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/ensemble_detector.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/ensemble_detector.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/hybrid_explainer.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/hybrid_explainer.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/stream_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stream_data.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/stream_data_lstm.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/test_with_synthetic_data.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/setup.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,57 +41,58 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Python tests.Python tests in test_api_endpoints.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_explainability.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_explanation_hybrid.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_integration.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_log_loading.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_model_loading.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_models.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_performance.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_streaming_scripts.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_with_synthetic_data.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python..streamlit_app_runner.executor&quot;: &quot;Run&quot;,
-    &quot;Python.anomaly_detection.executor&quot;: &quot;Run&quot;,
-    &quot;Python.anomaly_viz.executor&quot;: &quot;Run&quot;,
-    &quot;Python.api.executor&quot;: &quot;Run&quot;,
-    &quot;Python.benchmark.executor&quot;: &quot;Run&quot;,
-    &quot;Python.benchmark_latency.executor&quot;: &quot;Run&quot;,
-    &quot;Python.dashboard.executor&quot;: &quot;Run&quot;,
-    &quot;Python.data_preprocessing.executor&quot;: &quot;Run&quot;,
-    &quot;Python.ensemble_detector.executor&quot;: &quot;Run&quot;,
-    &quot;Python.evaluate_explanations.executor&quot;: &quot;Run&quot;,
-    &quot;Python.evaluate_models.executor&quot;: &quot;Run&quot;,
-    &quot;Python.evaluation.executor&quot;: &quot;Run&quot;,
-    &quot;Python.explainability.executor&quot;: &quot;Run&quot;,
-    &quot;Python.explainability_lime.executor&quot;: &quot;Run&quot;,
-    &quot;Python.explanation_viz.executor&quot;: &quot;Run&quot;,
-    &quot;Python.hybrid_explainer.executor&quot;: &quot;Run&quot;,
-    &quot;Python.inject_synthetic_anomalies.executor&quot;: &quot;Run&quot;,
-    &quot;Python.live_dashboard.executor&quot;: &quot;Run&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.performance_monitor.executor&quot;: &quot;Run&quot;,
-    &quot;Python.stream_data.executor&quot;: &quot;Run&quot;,
-    &quot;Python.stream_data_lstm.executor&quot;: &quot;Run&quot;,
-    &quot;Python.temp.executor&quot;: &quot;Run&quot;,
-    &quot;Python.temporal_features.executor&quot;: &quot;Run&quot;,
-    &quot;Python.train_lstm.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;Shell Script.run_tests.sh.executor&quot;: &quot;Run&quot;,
-    &quot;Shell Script.setup.sh.executor&quot;: &quot;Run&quot;,
-    &quot;Shell Script.start.sh.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python tests.Python tests in test_api_endpoints.py.executor": "Run",
+    "Python tests.Python tests in test_evaluate_explanations.py.executor": "Run",
+    "Python tests.Python tests in test_explainability.py.executor": "Run",
+    "Python tests.Python tests in test_explanation_hybrid.py.executor": "Run",
+    "Python tests.Python tests in test_integration.py.executor": "Run",
+    "Python tests.Python tests in test_log_loading.py.executor": "Run",
+    "Python tests.Python tests in test_model_loading.py.executor": "Run",
+    "Python tests.Python tests in test_models.py.executor": "Run",
+    "Python tests.Python tests in test_performance.py.executor": "Run",
+    "Python tests.Python tests in test_streaming_scripts.py.executor": "Run",
+    "Python tests.Python tests in test_with_synthetic_data.py.executor": "Run",
+    "Python..streamlit_app_runner.executor": "Run",
+    "Python.anomaly_detection.executor": "Run",
+    "Python.anomaly_viz.executor": "Run",
+    "Python.api.executor": "Run",
+    "Python.benchmark.executor": "Run",
+    "Python.benchmark_latency.executor": "Run",
+    "Python.dashboard.executor": "Run",
+    "Python.data_preprocessing.executor": "Run",
+    "Python.ensemble_detector.executor": "Run",
+    "Python.evaluate_explanations.executor": "Run",
+    "Python.evaluate_models.executor": "Run",
+    "Python.evaluation.executor": "Run",
+    "Python.explainability.executor": "Run",
+    "Python.explainability_lime.executor": "Run",
+    "Python.explanation_viz.executor": "Run",
+    "Python.hybrid_explainer.executor": "Run",
+    "Python.inject_synthetic_anomalies.executor": "Run",
+    "Python.live_dashboard.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.performance_monitor.executor": "Run",
+    "Python.stream_data.executor": "Run",
+    "Python.stream_data_lstm.executor": "Run",
+    "Python.temp.executor": "Run",
+    "Python.temporal_features.executor": "Run",
+    "Python.train_lstm.executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "Shell Script.run_tests.sh.executor": "Run",
+    "Shell Script.setup.sh.executor": "Run",
+    "Shell Script.start.sh.executor": "Run",
+    "git-widget-placeholder": "main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/tests" />
@@ -153,7 +145,7 @@
       <option name="presentableId" value="Default" />
       <updated>1741963266022</updated>
       <workItem from="1741963268823" duration="8954000" />
-      <workItem from="1742080055402" duration="80695000" />
+      <workItem from="1742080055402" duration="81002000" />
     </task>
     <task id="LOCAL-00001" summary="new">
       <option name="closed" value="true" />
@@ -235,7 +227,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743861675478</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="cleanup files and organisation">
+      <option name="closed" value="true" />
+      <created>1743951050898</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1743951050898</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -258,7 +258,8 @@
     <MESSAGE value="adding shap/lime" />
     <MESSAGE value="ensemble model and adaptive threshold" />
     <MESSAGE value="Explanation Evaluation Metrics and Synthetic Anomaly Injection for Controlled Testing" />
-    <option name="LAST_COMMIT_MESSAGE" value="Explanation Evaluation Metrics and Synthetic Anomaly Injection for Controlled Testing" />
+    <MESSAGE value="cleanup files and organisation" />
+    <option name="LAST_COMMIT_MESSAGE" value="cleanup files and organisation" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -288,8 +289,8 @@
     <SUITE FILE_PATH="coverage/fyp$performance_monitor.coverage" NAME="performance_monitor Coverage Results" MODIFIED="1742223037653" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
     <SUITE FILE_PATH="coverage/fyp$train_lstm.coverage" NAME="train_lstm Coverage Results" MODIFIED="1742848686598" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$live_dashboard.coverage" NAME="live_dashboard Coverage Results" MODIFIED="1743777285465" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
-    <SUITE FILE_PATH="coverage/fyp$.coverage" NAME=" Coverage Results" MODIFIED="1743861535349" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/fyp$evaluate_models.coverage" NAME="evaluate_models Coverage Results" MODIFIED="1743950688013" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/fyp$.coverage" NAME=" Coverage Results" MODIFIED="1743950914468" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tests" />
     <SUITE FILE_PATH="coverage/fyp$evaluation.coverage" NAME="evaluation Coverage Results" MODIFIED="1742219572226" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
     <SUITE FILE_PATH="coverage/fyp$anomaly_detection.coverage" NAME="anomaly_detection Coverage Results" MODIFIED="1742754453842" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$temp.coverage" NAME="temp Coverage Results" MODIFIED="1742909494498" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />

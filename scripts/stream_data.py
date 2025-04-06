@@ -1,3 +1,11 @@
+"""
+stream_data.py
+
+Real-time anomaly detection pipeline for financial time-series data using an ensemble
+of Dense and LSTM Autoencoders. Includes adaptive thresholding, risk scoring, SHAP-LIME
+explanations, and model drift detection. Streams data from Alpaca or falls back to sample mode.
+"""
+
 import os
 import time
 import pandas as pd
@@ -140,9 +148,9 @@ scaler_lstm = joblib.load(lstm_scaler_path)
 
 def detect_anomaly(data_df):
     """
-    Detect anomalies using ensemble of Dense and LSTM autoencoders with adaptive thresholding.
-    Also computes a risk score for each prediction.
-    """
+        Detects anomalies using ensemble of Dense and LSTM autoencoders.
+        Applies adaptive thresholding and returns anomaly flags, MSE, and risk scores.
+        """
     try:
         # Load secondary model and scaler
         lstm_model_path = os.path.join(base_dir, "models", "lstm_autoencoder.h5")
@@ -351,6 +359,10 @@ def save_explanation_report(symbol, timestamp, input_vector, shap_lime_dict, mse
 
 
 def main():
+    """
+        Main loop that streams market data, detects anomalies using ensemble models,
+        generates SHAP-LIME explanations, logs anomalies, and monitors for model drift.
+        """
     logger.info("🚀 Alpaca Streaming Started")
     total_processed = 0
     total_anomalies = 0

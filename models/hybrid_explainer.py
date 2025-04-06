@@ -1,10 +1,10 @@
 """
-Hybrid SHAP-LIME Explainer for Financial Anomaly Detection.
+hybrid_explainer.py
 
-This module provides methods to generate hybrid explanations combining
-SHAP (SHapley Additive exPlanations) and LIME (Local Interpretable Model-agnostic Explanations)
-for interpreting anomaly detection results in financial time series data.
+Combines SHAP and LIME to generate hybrid explanations for individual data points.
+Useful for interpreting model predictions in high-frequency financial time-series data.
 """
+
 
 import shap
 import traceback
@@ -207,6 +207,12 @@ def combine_explanations(shap_dict, lime_dict, feature_names, combine_method="we
 
 
 def generate_shap_lime_hybrid(model, scaler, input_vector, feature_names, combine_method="weighted_average", expected_timesteps=None):
+    """
+        Generate a hybrid explanation by combining SHAP and LIME values
+        for a single input sample passed to a time-series model.
+
+        Returns a dictionary with SHAP, LIME, and combined contributions.
+        """
     try:
         shap_dict, anomaly_score = generate_shap_values(model, scaler, input_vector, feature_names, expected_timesteps=expected_timesteps)
         lime_dict = generate_lime_values(model, scaler, input_vector, feature_names, expected_timesteps=expected_timesteps)

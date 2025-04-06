@@ -1,4 +1,9 @@
-# models/ensemble_detector.py
+"""
+ensemble_detector.py
+
+Implements anomaly score fusion logic by combining predictions from
+multiple autoencoders into a unified ensemble score.
+"""
 
 import numpy as np
 import pandas as pd
