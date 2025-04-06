@@ -11,6 +11,8 @@ from datetime import datetime, timedelta
 from dateutil import tz
 import logging
 import timeit
+import json
+from models.hybrid_explainer import generate_shap_lime_hybrid
 
 
 # === Configure logging ===
@@ -130,6 +132,12 @@ def fetch_latest_bars():
         return get_sample_data()
 
 
+# === Load LSTM model and scaler globally ===
+lstm_model_path = os.path.join(base_dir, "models", "lstm_autoencoder.h5")
+lstm_scaler_path = os.path.join(base_dir, "models", "scaler_lstm.pkl")
+model_lstm = tf.keras.models.load_model(lstm_model_path, compile=False)
+scaler_lstm = joblib.load(lstm_scaler_path)
+
 def detect_anomaly(data_df):
     """
     Detect anomalies using ensemble of Dense and LSTM autoencoders with adaptive thresholding.
@@ -234,6 +242,38 @@ def compute_risk_score(mse, threshold):
     return max(score, 0.0)
 
 
+def save_explanation_report(symbol, timestamp, input_vector, shap_lime_dict, mse, risk_score):
+    """
+    Save the explanation (SHAP+LIME) and metadata for a detected anomaly.
+    """
+    explanation = {
+        "timestamp": str(timestamp),
+        "symbol": symbol,
+        "mse": float(mse),
+        "risk_score": float(risk_score),
+        "top_features": {}
+    }
+
+    for feature in input_vector.index:
+        explanation["top_features"][feature] = {
+            "value": float(input_vector[feature]),
+            "shap": float(shap_lime_dict[feature]["shap"]),
+            "lime": float(shap_lime_dict[feature]["lime"]),
+            "combined": float(shap_lime_dict[feature]["combined"])
+        }
+
+    # Save to logs/explanations/{symbol}_{timestamp}.json
+    explanation_dir = os.path.join(base_dir, "logs", "explanations")
+    os.makedirs(explanation_dir, exist_ok=True)
+
+    fname = f"{symbol}_{str(timestamp).replace(':', '-')}.json"
+    fpath = os.path.join(explanation_dir, fname)
+
+    with open(fpath, "w") as f:
+        json.dump(explanation, f, indent=4)
+
+
+
 def detect_model_drift(mse_series, window_size=100, drift_threshold=1.5):
     """
     Detects drift in anomaly scores by comparing the current mean to historical mean.
@@ -285,6 +325,31 @@ def inject_synthetic_anomalies(df, injection_ratio=0.05, magnitude=3.0):
     return df
 
 
+def save_explanation_report(symbol, timestamp, input_vector, shap_lime_dict, mse, risk_score):
+    import json
+    explanation = {
+        "timestamp": str(timestamp),
+        "symbol": symbol,
+        "mse": float(mse),
+        "risk_score": float(risk_score),
+        "top_features": {}
+    }
+    for feature in input_vector.index:
+        explanation["top_features"][feature] = {
+            "value": float(input_vector[feature]),
+            "shap": float(shap_lime_dict[feature]["shap"]),
+            "lime": float(shap_lime_dict[feature]["lime"]),
+            "combined": float(shap_lime_dict[feature]["combined"])
+        }
+
+    explanation_dir = os.path.join(base_dir, "logs", "explanations")
+    os.makedirs(explanation_dir, exist_ok=True)
+
+    fname = f"{symbol}_{str(timestamp).replace(':', '-')}.json"
+    with open(os.path.join(explanation_dir, fname), "w") as f:
+        json.dump(explanation, f, indent=4)
+
+
 def main():
     logger.info("🚀 Alpaca Streaming Started")
     total_processed = 0
@@ -331,10 +396,31 @@ def main():
                     for _, row in anomalies.iterrows():
                         logger.info(
                             f"⚠️ ANOMALY DETECTED: {row['symbol']} at {row['timestamp']} | MSE: {row['mse']:.6f}")
-                        # Optional: Detect drift and log it
+
+                        # Generate explanation
+                        input_vector = row[FEATURE_COLUMNS]
+                        explanation = generate_shap_lime_hybrid(
+                            model=model_lstm,
+                            scaler=scaler_lstm,
+                            input_vector=input_vector,
+                            feature_names=FEATURE_COLUMNS,
+                            expected_timesteps=10
+                        )
+
+                        # Save explanation report to logs/explanations/
+                        save_explanation_report(
+                            symbol=row["symbol"],
+                            timestamp=row["timestamp"],
+                            input_vector=input_vector,
+                            shap_lime_dict=explanation,
+                            mse=row["mse"],
+                            risk_score=row["risk_score"]
+                        )
+
+                        # Optionally check for model drift
                         if detect_model_drift(pd.Series(mse)):
                             logger.warning("⚠️ Model drift detected! Consider retraining.")
-                            # Optionally trigger a script or raise an alert
+
 
                 else:
                     logger.info(f"✅ Processed {len(df)} bars. No anomalies detected.")

@@ -7,6 +7,8 @@ from sklearn.metrics import precision_score, recall_score, f1_score
 import matplotlib
 matplotlib.use("TkAgg")  #  Use GUI-safe backend
 import matplotlib.pyplot as plt
+import csv
+
 
 
 # === Paths ===
@@ -69,6 +71,15 @@ results = {
     "Ensemble Model": evaluate(mse_ensemble, y_true, "Ensemble"),
 }
 
+# === Export metrics to CSV ===
+metrics_path = os.path.join(base_dir, "data", "model_scores.csv")
+with open(metrics_path, mode="w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Model", "Precision", "Recall", "F1"])
+    writer.writerow(["Dense", *results["Dense Autoencoder"]])
+    writer.writerow(["LSTM", *results["LSTM Autoencoder"]])
+    writer.writerow(["Ensemble", *results["Ensemble Model"]])
+
 # === Plot ===
 labels = list(results.keys())
 metrics = ["Precision", "Recall", "F1-score"]
@@ -84,3 +95,5 @@ plt.title("Model Comparison on Synthetic Data (A/B Test)")
 plt.legend()
 plt.tight_layout()
 plt.show()
+
+

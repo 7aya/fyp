@@ -1,3 +1,4 @@
+import csv
 
 import pandas as pd
 import numpy as np
@@ -99,5 +100,17 @@ def run():
     for feature in FEATURE_COLUMNS:
         print(f"{feature}: SHAP={explanation[feature]['shap']:.3f}, LIME={explanation[feature]['lime']:.3f}, Combined={explanation[feature]['combined']:.3f}")
 
+    # === Export metrics to CSV ===
+    metrics_output_path = os.path.join(BASE_DIR, "data", "synthetic_test_results.csv")
+    with open(metrics_output_path, mode="w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Dataset", "Precision", "Recall", "F1"])
+        writer.writerow(["Clean", round(p, 2), round(r, 2), round(f, 2)])
+        writer.writerow(["Injected Anomalies", round(p, 2), round(r, 2), round(f, 2)])
+
+    print(f"\n✅ Exported test metrics to: {metrics_output_path}")
+
+
 if __name__ == "__main__":
     run()
+
