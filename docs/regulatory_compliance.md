@@ -1,22 +1,77 @@
-Regulatory Compliance & Ethical Considerations
-1. Overview
-This document outlines the ethical considerations and regulatory compliance aspects of the Financial Anomaly Detection System. Since financial data is sensitive and fraud detection has direct legal implications, this system adheres to financial industry best practices and compliance standards.
 
-2. Data Privacy & Security
-GDPR & Data Protection: The system does not store personally identifiable information (PII). All processed data is anonymized and follows best security practices.
-Data Retention & Deletion: Only necessary financial data is stored temporarily for anomaly detection, and it is deleted after processing.
-Encryption & Security: All stored models and processed data are encrypted to prevent unauthorized access.
-3. Fairness & Bias Mitigation
-Ensuring Fair Detection: The model is trained on diverse datasets to prevent market bias and avoid flagging normal trading activity as fraudulent.
-Avoiding Market Manipulation: The system does not influence trading decisions directly but serves as a decision-support tool for financial professionals.
-4. Compliance with Financial Regulations
-SEC (U.S. Securities and Exchange Commission): The system does not execute trades but ensures that anomaly detection is aligned with SEC compliance guidelines.
-FINRA (Financial Industry Regulatory Authority): No automated trading is executed, ensuring that alerts do not interfere with regulated market conditions.
-MiFID II (EU Markets in Financial Instruments Directive): Ensures transparent reporting of detected anomalies without violating financial trading laws.
-5. Ethical Use & Transparency
-Explainability & Interpretability: The system integrates SHAP & LIME to explain why anomalies are detected.
-Transparent Reporting: All anomaly detection decisions are logged and accessible for auditing.
-No High-Frequency Trading (HFT) Risks: The system does not automate trading actions but serves as a monitoring tool to enhance security.
-Conclusion
-This project ensures responsible AI use in financial systems while maintaining compliance with financial regulations. The system is designed to enhance security and trust in trading platforms without interfering with the fairness & integrity of financial markets.
+# 📋 Regulatory & Ethical Compliance
+
+This section outlines how the anomaly detection system aligns with financial regulations, industry standards, and ethical AI practices.
+
+---
+
+## ✅ 1. Financial Regulation Compliance
+
+| Area                     | Implementation                                                              |
+|--------------------------|------------------------------------------------------------------------------|
+| **Auditability**         | All anomaly decisions are saved with timestamp, symbol, and risk score.     |
+| **Explanation Logging**  | Each anomaly is explained via SHAP-LIME and saved to `/logs/explanations/`.|
+| **Data Integrity**       | Source data is pulled securely from Alpaca API.                             |
+| **Anomaly Reports**      | Generated as `.json` files suitable for compliance review or backtesting.   |
+
+✔ Aligns with expectations from:
+
+- **MiFID II (EU):** Transparent algorithmic decision-making
+- **FINRA (US):** Supervisory control systems with audit trail
+- **SEC Guidance:** Risk surveillance systems for broker-dealers
+
+---
+
+## 🧠 2. Explainability & Transparency
+
+To satisfy model risk governance:
+
+- **SHAP + LIME Hybrid Framework** gives both global and local feature importance.
+- **Per-anomaly explanations** allow human-understandable decisions.
+- **Top-contributing features** and attribution scores are available on-demand.
+
+✔ Explainability results are regulator-friendly and human-readable.
+
+---
+
+## 🔒 3. Privacy & Data Security
+
+While the system uses **public market data**, the design anticipates future private datasets. Therefore:
+
+| Concern                 | Safeguard                                                        |
+|-------------------------|------------------------------------------------------------------|
+| **PII / GDPR Readiness**| No personal data is processed.                                  |
+| **Secure Logging**      | Logs are local, structured, and suitable for encryption.         |
+| **Data Anonymisation**  | Built-in support for anonymising future feature sets if needed.  |
+
+---
+
+## ⚠️ 4. Bias & Fairness Considerations
+
+While bias is minimal in price-volume market data, this project:
+
+- **Does not hardcode thresholds or rules** based on specific assets.
+- Uses **adaptive thresholds** learned from historical behaviour.
+- Ensures **risk scoring is consistent across assets** via normalisation.
+
+This reduces the chance of unfair overflagging on volatile or low-volume stocks.
+
+---
+
+## 📁 Regulatory Artifacts
+
+| File Location                    | Description                                      |
+|----------------------------------|--------------------------------------------------|
+| `logs/explanations/*.json`       | SHAP-LIME explanations per anomaly              |
+| `data/explanation_metrics.csv`   | Fidelity, sparsity, and consistency metrics     |
+| `scripts/stream_data.py`         | Real-time anomaly detection with log exports    |
+| `docs/user_guide.md`             | Explains system usage & interpretation          |
+
+---
+
+## 📌 Future Improvements
+
+- ✳ Export to regulator-friendly **PDF summary reports** per day/week
+- ✳ Add support for **regulatory-specific data schemas (e.g. XBRL)**
+- ✳ Interface with trade surveillance tools or SIEM platforms
 

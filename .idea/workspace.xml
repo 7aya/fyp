@@ -4,11 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="cleanup files and organisation">
+    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="added docstrings">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/explanation_metrics.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/explanation_metrics.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/architecture.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/architecture.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/evaluation_metrics.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/evaluation_metrics.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/regulatory_compliance.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/regulatory_compliance.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/user_guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/user_guide.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/live_anomalies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/logs/live_anomalies.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/ensemble_detector.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/ensemble_detector.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/hybrid_explainer.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/hybrid_explainer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/stream_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stream_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/anomaly_detection_experiment.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/anomaly_detection_experiment.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/explainability_experiment.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/explainability_experiment.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/performance_analysis.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/performance_analysis.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -145,7 +152,7 @@
       <option name="presentableId" value="Default" />
       <updated>1741963266022</updated>
       <workItem from="1741963268823" duration="8954000" />
-      <workItem from="1742080055402" duration="81002000" />
+      <workItem from="1742080055402" duration="85720000" />
     </task>
     <task id="LOCAL-00001" summary="new">
       <option name="closed" value="true" />
@@ -235,7 +242,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743951050898</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="added docstrings">
+      <option name="closed" value="true" />
+      <created>1743951211127</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1743951211127</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -259,7 +274,8 @@
     <MESSAGE value="ensemble model and adaptive threshold" />
     <MESSAGE value="Explanation Evaluation Metrics and Synthetic Anomaly Injection for Controlled Testing" />
     <MESSAGE value="cleanup files and organisation" />
-    <option name="LAST_COMMIT_MESSAGE" value="cleanup files and organisation" />
+    <MESSAGE value="added docstrings" />
+    <option name="LAST_COMMIT_MESSAGE" value="added docstrings" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -285,7 +301,7 @@
     <SUITE FILE_PATH="coverage/fyp$dashboard.coverage" NAME="dashboard Coverage Results" MODIFIED="1742851867118" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
     <SUITE FILE_PATH="coverage/fyp$hybrid_explainer.coverage" NAME="hybrid_explainer Coverage Results" MODIFIED="1743783547941" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$benchmark_latency.coverage" NAME="benchmark_latency Coverage Results" MODIFIED="1742910949666" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/fyp$stream_data.coverage" NAME="stream_data Coverage Results" MODIFIED="1743861919606" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/fyp$stream_data.coverage" NAME="stream_data Coverage Results" MODIFIED="1743958456005" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/fyp$performance_monitor.coverage" NAME="performance_monitor Coverage Results" MODIFIED="1742223037653" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
     <SUITE FILE_PATH="coverage/fyp$train_lstm.coverage" NAME="train_lstm Coverage Results" MODIFIED="1742848686598" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$live_dashboard.coverage" NAME="live_dashboard Coverage Results" MODIFIED="1743777285465" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />

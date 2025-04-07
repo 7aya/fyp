@@ -1,140 +1,96 @@
-# System Architecture Overview
 
-## Introduction
-This document provides an overview of the architecture and structure of the **Financial Anomaly Detection System**. The system is designed to detect anomalies in **high-frequency financial data**, providing **real-time anomaly detection, explainability, and visualization**.
+# 📐 System Architecture
 
----
-
-## System Components
-
-The system is composed of the following **key components**:
-
-###  **1. Data Pipeline**
-- **Source:** Data is fetched from **Yahoo Finance (`yfinance`)** (real-time integration with Alpaca).
-- **Processing:** Data is preprocessed (cleaning, scaling, and feature engineering).
-- **Storage:** Processed data is stored in **`data/` directory**.
-
-###  **2. Machine Learning Models**
-- **Anomaly Detection Model:** Uses an **Autoencoder (Keras & TensorFlow)**.
-- **Explainability:** SHAP & LIME are used to explain detected anomalies.
-
-###  **3. Visualization & Dashboard**
-- **`visualization/dashboard.py`**: Interactive dashboard for anomaly monitoring.
-- **`visualization/anomaly_viz.py`**: Graphical visualization of detected anomalies.
-- **`visualization/explanation_viz.py`**: Visualization for SHAP/LIME model explainability.
-
-###  **4. API & Real-Time Access**
-- **`api.py`**: Flask API to access anomaly detection results.
-- **`tests/test_integration.py`**: Ensures API is working correctly.
-
-### **5. Evaluation & Monitoring**
-- **Performance Metrics:** Precision, Recall, F1-score (via `utils/evaluation.py`).
-- **System Performance Monitoring (`utils/performance_monitor.py`)**: Logs API & model speed.
+This project presents a real-time anomaly detection system for high-frequency financial data using ensemble deep learning models (Dense and LSTM Autoencoders) and explainability via SHAP and LIME.
 
 ---
 
-## Project Folder Structure
+## 🧱 Key Components
+
+| Component                  | Description                                                                 |
+|----------------------------|-----------------------------------------------------------------------------|
+| **Data Ingestion**         | Fetches 1-minute candlestick data from Alpaca API (or synthetic fallback). |
+| **Preprocessing**          | Normalizes features using fitted `StandardScaler`s for Dense & LSTM models.|
+| **Anomaly Detection**      | Uses both Dense and LSTM Autoencoders, then combines MSE scores.           |
+| **Adaptive Thresholding**  | Computes dynamic threshold using rolling mean + std deviation.             |
+| **Ensemble Risk Scoring**  | Generates risk score based on anomaly severity.                            |
+| **Explainability Layer**   | Provides SHAP, LIME, and hybrid explanations for anomalies.                |
+| **Streaming & Logging**    | Processes live streams, logs anomalies to CSV + JSON for auditability.     |
+| **Visual Dashboard**       | Streamlit dashboard visualizes prices, anomalies, and explanation metrics.  |
+
+---
+
+## 🔄 Real-Time Processing Pipeline
+
+```plaintext
+┌───────────────┐
+│ Alpaca API    │
+└──────┬────────┘
+       │
+       ▼
+┌───────────────┐
+│ Preprocessing │ ◄─────────────┐
+└──────┬────────┘               │
+       ▼                        │
+┌──────────────┐      ┌─────────▼────────┐
+│ Dense AE     │      │ LSTM AE         │
+│ MSE (2D)     │      │ MSE (3D)        │
+└────┬─────────┘      └────────┬────────┘
+     ▼                         ▼
+     └───► Ensemble Score ◄────┘
+             │
+             ▼
+  Adaptive Threshold + Risk Score
+             │
+             ▼
+  SHAP + LIME + Hybrid Explanations
+             │
+             ▼
+   Log CSVs + JSON for regulators
+             │
+             ▼
+       Streamlit Dashboard
 ```
-fyp/
-├── .gitignore
-├── api.py
-├── main.py
-├── Procfile
-├── README.md
-├── requirements.txt
-├── setup.py
-├── start.sh
 
-├── config/
-│   ├── logging_config.yaml
-│   ├── model_config.yaml
-│   └── system_config.yaml
 
-├── data/
-│   ├── preprocessed_data.csv
-│   ├── preprocessed_data_with_features.csv
-│   └── raw_data.csv
+## ⚙️ Technologies Used
 
-├── docs/
-│   ├── architecture.md
-│   ├── evaluation_metrics.md
-│   ├── regulatory_compliance.md
-│   └── user_guide.md
-
-├── logs/
-│   ├── live_anomalies.csv
-│   ├── live_anomalies_lstm.csv
-│   └── performance.log
-
-├── models/
-│   ├── anomaly_detection.py
-│   ├── autoencoder.h5
-│   ├── explainability.py
-│   ├── lstm_autoencoder.h5
-│   ├── scaler.pkl
-│   ├── scaler_lstm.pkl
-│   ├── temporal_features.py
-│   └── train_ltsm.py
-
-├── notebooks/
-│   ├── anomaly_detection_experiment.ipynb
-│   ├── explainability_experiment.ipynb
-│   ├── performance_analysis.ipynb
-│   └── user_study_results.ipynb
-
-├── scripts/
-│   ├── benchmark.py
-│   ├── benchmark_latency.py
-│   ├── run_tests.sh
-│   ├── setup.sh
-│   ├── stream_data.py
-│   └── stream_data_lstm.py
-
-├── tests/
-│   ├── test_api_endpoints.py
-│   ├── test_explainability.py
-│   ├── test_integration.py
-│   ├── test_log_loading.py
-│   ├── test_model_loading.py
-│   ├── test_models.py
-│   ├── test_performance.py
-│   └── test_streaming_scripts.py
-
-├── utils/
-│   ├── data_preprocessing.py
-│   ├── evaluation.py
-│   └── performance_monitor.py
-
-└── visualization/
-    ├── anomaly_viz.py
-    ├── dashboard.py
-    ├── explainability_viz.py
-    └── live_dashboard.py
-
+| Layer                    | Technology             |
+|--------------------------|------------------------|
+| Data Source              | Alpaca API (IEX feed)  |
+| Models                   | TensorFlow / Keras     |
+| Scaling                  | Scikit-learn           |
+| Visualisation            | Matplotlib, Streamlit  |
+| Explanation              | SHAP, LIME             |
+| Backend API              | FastAPI (deployed via Railway) |
+| Logging & Persistence    | CSV, JSON, Local Files |
+| Testing                  | Pytest                 |
 
 ---
 
-## Data Flow & Workflow
+## 🧠 Model Summary
 
-### ** Step-by-Step Workflow**
-1️⃣ **Fetch real-time financial data** from Yahoo Finance (`utils/data_preprocessing.py`).  
-2️⃣ **Preprocess the data** (handling missing values, scaling, feature extraction).  
-3️⃣ **Train the anomaly detection model** (`models/anomaly_detection.py`).  
-4️⃣ **Detect anomalies** and store the results.  
-5️⃣ **Use SHAP/LIME to explain anomalies** (`models/explainability.py`).  
-6️⃣ **Serve results via Flask API** (`api.py`).  
-7️⃣ **Monitor & visualize anomalies** via **Streamlit dashboard** (`visualization/dashboard.py`).  
+- **Dense Autoencoder**: Learns normal behaviour from flattened price/volume data.
+- **LSTM Autoencoder**: Captures sequential patterns over a 10-timestep window.
+- **Ensemble Detection**: Averages both MSE scores for robust anomaly decisions.
+- **SHAP-LIME Hybrid**: Offers regulator-friendly explanation breakdowns.
 
 ---
 
-## Future Improvements
-✅ **Improve visualization** in the Streamlit dashboard.  
-✅ **Add real-time streaming** market data integration (Alpaca/Binance API).  
-✅ **Deploy API to AWS/GCP** for real-time anomaly detection.  
-✅ **Enhance model performance** using LSTM or Transformer-based anomaly detection.  
+## 📁 Logs & Artifacts
+
+| Output                           | Description                            |
+|----------------------------------|----------------------------------------|
+| `logs/live_anomalies.csv`        | All processed bars with MSE, anomaly.  |
+| `logs/explanations/*.json`       | Per-anomaly SHAP-LIME breakdowns.      |
+| `data/explanation_metrics.csv`   | SHAP-LIME fidelity, sparsity, etc.     |
 
 ---
 
-## Conclusion
-This document outlines the **high-level architecture** of the **Financial Anomaly Detection System**. The system integrates **machine learning, real-time market data, API services, and explainability techniques** to provide financial professionals with a robust **anomaly detection and monitoring tool**.
+## 🧪 Offline + Real-Time Compatible
+
+The architecture supports:
+- ✅ Synthetic + preprocessed test mode (for reproducibility).
+- ✅ Real-time streaming from market feed.
+- ✅ Fall-back and drift detection mechanisms.
 

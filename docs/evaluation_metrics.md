@@ -1,53 +1,94 @@
-# Evaluation Metrics for Anomaly Detection
+# 📊 Evaluation Metrics
 
-## Overview
-To assess the performance of our **financial anomaly detection system**, we use multiple evaluation metrics that measure accuracy, recall, precision, and interpretability of detected anomalies. These metrics ensure that our model is reliable for real-world financial applications.
-
-## Key Metrics
-
-### 1. **Reconstruction Error (MSE - Mean Squared Error)**
-- Measures how well the autoencoder reconstructs input data.
-- High reconstruction error suggests a potential anomaly.
-- Formula:
-  \[ MSE = \frac{1}{n} \sum_{i=1}^{n} (x_i - \hat{x}_i)^2 \]
-
-### 2. **Threshold-Based Detection (Dynamic Percentile Approach)**
-- We set an anomaly threshold using the **95th percentile of reconstruction errors**.
-- Any sample exceeding this threshold is labeled an anomaly.
-
-### 3. **Precision, Recall, and F1-Score**
-- **Precision**: Measures how many detected anomalies are actually correct.
-  \[ Precision = \frac{TP}{TP + FP} \]
-
-- **Recall**: Measures how many actual anomalies were successfully detected.
-  \[ Recall = \frac{TP}{TP + FN} \]
-
-- **F1-Score**: The harmonic mean of precision and recall.
-  \[ F1 = 2 \times \frac{Precision \times Recall}{Precision + Recall} \]
-
-### 4. **Receiver Operating Characteristic (ROC) & AUC**
-- Plots **True Positive Rate (TPR) vs. False Positive Rate (FPR)** at different threshold levels.
-- **AUC (Area Under the Curve)** quantifies model performance:
-  - **AUC = 1.0** → Perfect classifier.
-  - **AUC = 0.5** → No better than random guessing.
-
-### 5. **False Positive Rate (FPR) & False Negative Rate (FNR)**
-- **False Positives (FPs)**: Normal transactions incorrectly flagged as anomalies.
-- **False Negatives (FNs)**: Real anomalies missed by the model.
-- Our goal is to **minimize both** while maintaining a high detection rate.
-
-## Explainability & Interpretability
-- **SHAP (SHapley Additive Explanations)** is used to interpret how each feature influences the model's anomaly detection.
-- **LIME (Local Interpretable Model-agnostic Explanations)** helps generate explanations for individual predictions.
-
-## Real-World Considerations
-- **Market Noise:** The model should differentiate between normal market fluctuations and true anomalies.
-- **Latency & Speed:** Our model should provide real-time anomaly detection without delays.
-- **Business Impact:** False positives can lead to unnecessary actions, while false negatives can miss critical financial fraud.
+This section outlines the key quantitative metrics used to evaluate model performance, explanation quality, and system reliability for the real-time financial anomaly detection system.
 
 ---
-### Summary
-- We evaluate the model using **MSE, Precision, Recall, F1-score, and AUC-ROC**.
-- **Threshold-based anomaly detection** ensures dynamic adaptability.
-- **SHAP & LIME** provide model explainability to financial professionals.
-- **Real-world constraints** such as latency and market noise are considered.
+
+## 🔍 1. Model Performance Metrics
+
+Each model (Dense Autoencoder, LSTM Autoencoder, and Ensemble) is evaluated using standard classification metrics, computed against synthetic data with ground-truth anomalies:
+
+| Metric      | Description                                                              |
+|-------------|--------------------------------------------------------------------------|
+| **Precision** | Proportion of predicted anomalies that are actually true anomalies.     |
+| **Recall**    | Proportion of true anomalies that were successfully detected.           |
+| **F1 Score**  | Harmonic mean of precision and recall. Balances false positives/negatives.|
+
+```plaintext
+Precision = TP / (TP + FP)
+Recall    = TP / (TP + FN)
+F1        = 2 * (Precision * Recall) / (Precision + Recall)
+```
+
+✔ Results exported to: `data/model_scores.csv`
+
+---
+
+## 🧠 2. Explanation Evaluation (SHAP-LIME)
+
+To ensure explanations are both trustworthy and useful for regulators and stakeholders, we compute the following:
+
+| Metric        | Description                                                                 |
+|---------------|-----------------------------------------------------------------------------|
+| **Fidelity**   | Correlation between SHAP and LIME attributions (how aligned they are).      |
+| **Sparsity**   | Percentage of features with negligible attribution (simplicity of output). |
+| **Consistency**| Average difference between SHAP and LIME values across top features.       |
+
+✔ Results exported to: `data/explanation_metrics.csv`
+
+---
+
+## 🧪 3. Synthetic Testing
+
+Synthetic anomalies are injected into otherwise clean data to simulate real-world market shocks:
+
+- Sudden price drops or spikes (on `Close`)
+- Extreme volume surges (on `Volume`)
+
+This allows the model to be evaluated in a **controlled yet realistic environment**, measuring:
+
+- Detection accuracy on injected anomalies
+- Robustness to false positives
+
+✔ Sample files:
+- `data/sample_clean_data.csv`
+- `data/sample_with_anomalies.csv`
+
+---
+
+## ⚡ 4. System-Level Metrics
+
+During live streaming mode (`scripts/stream_data.py`), the following are logged:
+
+| Metric         | Description                                     |
+|----------------|-------------------------------------------------|
+| **Throughput** | Total bars processed per interval               |
+| **Latency**    | Time taken per batch (avg milliseconds)         |
+| **Anomaly Rate** | % of bars flagged as anomalous               |
+| **Drift Alerts** | Triggered when model error distribution shifts|
+
+✔ Real-time logs:
+- `logs/performance.log`
+- Console logs printed every 5-bar window
+
+---
+
+## 📈 Visualisations
+
+Evaluation results are also visualised for clarity:
+
+- Model comparison bar charts (`evaluate_models.py`)
+- Explanation breakdown in Streamlit dashboard
+- Risk score colour scales in anomaly logs
+
+---
+
+## 📁 Artifacts Produced
+
+| File                                | Purpose                        |
+|-------------------------------------|--------------------------------|
+| `data/model_scores.csv`             | A/B test of model types        |
+| `data/explanation_metrics.csv`      | Explanation fidelity & clarity|
+| `logs/live_anomalies.csv`           | Timestamped anomaly stream    |
+| `logs/explanations/*.json`          | Per-anomaly SHAP+LIME reports |
+

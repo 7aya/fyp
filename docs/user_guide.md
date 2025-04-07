@@ -1,93 +1,145 @@
-# **User Guide: Financial Anomaly Detection System**  
-## **1. Introduction**  
-This guide explains how to use the **Financial Anomaly Detection System**, which identifies unusual activity in stock market data.
+# 🧭 User Guide
 
-## **2. System Requirements**  
-### ** Prerequisites:**  
-- **Python 3.8+**  
-- **Virtual Environment Activated (`.venv`)**  
-- Install dependencies:  
-  ```sh
-  pip install -r requirements.txt
-  ```
-
-## **3. Running the System**  
-### ** Step 1: Preprocess Data**  
-To fetch and process stock data from Yahoo Finance:  
-```sh
-python utils/data_preprocessing.py
-```
-
-### **🚀 Step 2: Train the Anomaly Detection Model**  
-```sh
-python models/anomaly_detection.py
-```
-
-### **🚀 Step 3: Run Explainability Analysis**  
-```sh
-python models/explainability.py
-```
-
-### **🚀 Step 4: Run API Server**  
-To launch the **Flask API**, which serves anomaly data:  
-```sh
-python api.py
-```
-or with **Gunicorn** for production:  
-```sh
-gunicorn --bind 0.0.0.0:5050 api:app
-```
-
-### **🚀 Step 5: Run the Streamlit Dashboard**  
-To view detected anomalies in a web interface:  
-```sh
-streamlit run visualization/dashboard.py
-```
-Then, open **http://localhost:8501** in a browser.
-
-## **4. Using the API**  
-### **Get Anomalies**
-```sh
-curl -X GET http://127.0.0.1:5050/anomalies
-```
-#### **Example Response:**  
-```json
-[
-  {
-    "timestamp": "2025-03-13 13:30:00+00:00",
-    "Close": 0.1484,
-    "High": 0.1672,
-    "Low": 0.1457,
-    "Open": 0.1746,
-    "Volume": 15.03,
-    "Anomaly": 1
-  }
-]
-```
-
-### **5. Testing the System**  
-Run all tests:  
-```sh
-pytest tests/
-```
-Run integration tests:  
-```sh
-python tests/test_integration.py
-```
-Run explainability tests:  
-```sh
-python tests/test_explainability.py
-```
-
-## **6. FAQs**  
-### **Why am I getting `No anomalies found` in the API?**  
-- Make sure you **trained the model** using `models/anomaly_detection.py`  
-- Ensure you ran `data_preprocessing.py` before training  
-
-### **How do I deploy this API to AWS/GCP?**  
-- The system supports **deployment to AWS Lambda / EC2 / Google Cloud Run**  
-- Follow cloud deployment steps in **deployment.md (Coming Soon)**  
+This guide provides an overview of how to use the anomaly detection system, covering setup, live monitoring, and interpretation of results.
 
 ---
-### ** Conclusion**  
-You now have a fully functional **Financial Anomaly Detection System** running locally! 🚀
+
+## 🚀 1. Getting Started
+
+### ⚙️ Requirements
+Ensure the following are installed:
+- Python ≥ 3.9
+- `tensorflow`, `joblib`, `pandas`, `matplotlib`, `shap`, `lime`, `fastapi`, `streamlit`, `alpaca-py`
+
+### 📦 Installation
+```bash
+git clone https://github.com/yourusername/fyp-anomaly-detection.git
+cd fyp-anomaly-detection
+pip install -r requirements.txt
+```
+
+### 🔐 Environment Variables
+Set Alpaca credentials:
+```bash
+export ALPACA_API_KEY=your_key
+export ALPACA_SECRET_KEY=your_secret
+```
+
+Or add them to a `.env` file if using a runner script.
+
+---
+
+## 🧠 2. Running the System
+
+### 📡 Real-Time Anomaly Detection
+To launch the real-time streaming pipeline:
+```bash
+python scripts/stream_data.py
+```
+
+If the market is closed, the system will automatically fallback to synthetic demo data.
+
+### 📊 Web Dashboard (Optional)
+Launch the Streamlit interface:
+```bash
+streamlit run visualization/live_dashboard.py
+```
+
+Features:
+- Visual anomaly plots
+- SHAP, LIME, and hybrid explainability
+- Real-time and historical logs
+
+---
+
+## 📈 3. Interpreting Results
+
+### ✅ Log File
+Detected anomalies are saved to:
+```
+logs/live_anomalies.csv
+```
+
+Each row includes:
+- Timestamp, symbol, Open/High/Low/Close/Volume
+- Anomaly flag (`is_anomaly`)
+- Mean squared error (MSE)
+- Risk score (scaled anomaly severity)
+
+### 🧾 Explanations
+Each anomaly also has an explanation file:
+```
+logs/explanations/{symbol}_{timestamp}.json
+```
+
+This contains:
+- SHAP, LIME, and Combined scores per feature
+- Input values
+- Risk metadata
+
+Example:
+```json
+{
+  "symbol": "AAPL",
+  "timestamp": "2025-03-01T14:33:00",
+  "mse": 123456.78,
+  "risk_score": 0.87,
+  "top_features": {
+    "Close": {
+      "value": 175.2,
+      "shap": -64.2,
+      "lime": 92.5,
+      "combined": 14.1
+    }
+  }
+}
+```
+
+---
+
+## 🛠 4. Optional Features
+
+| Feature                     | Command                                           |
+|-----------------------------|---------------------------------------------------|
+| Inject synthetic anomalies  | `python tests/test_with_synthetic_data.py`       |
+| Explanation metrics export  | `python tests/test_evaluate_explanations.py`     |
+| API deployment              | `uvicorn api:app --reload`                       |
+| Run test suite              | `bash scripts/run_tests.sh`                      |
+
+---
+
+## 👥 Stakeholder Use Cases
+
+- **Analyst** – Monitors anomalies and interprets insights via the dashboard.
+- **Compliance Officer** – Reviews regulatory explanation logs in `/logs/explanations/` for auditability.
+- **Developer** – Maintains and extends models, retrains using `train_ltsm.py`, and tunes detection thresholds.
+
+
+---
+
+## 📎 Helpful Files
+
+| Path                               | Purpose                                     |
+|------------------------------------|---------------------------------------------|
+| `logs/live_anomalies.csv`          | Primary anomaly log                         |
+| `logs/explanations/*.json`         | Per-anomaly SHAP-LIME explanations          |
+| `data/explanation_metrics.csv`     | Evaluation metrics for explanation quality  |
+| `notebooks/`                       | Experimentation and design analysis         |
+| `models/ensemble_detector.py`      | Core ensemble logic                         |
+
+---
+
+## 📌 Troubleshooting
+
+| Problem                      | Fix                                               |
+|------------------------------|----------------------------------------------------|
+| No anomalies detected        | Inject synthetic ones with `test_with_synthetic_data.py` |
+| SHAP warning about feature names | This is expected due to LSTM reshaping |
+| API not responding           | Check model paths and Alpaca credentials          |
+
+---
+
+## ✅ Summary
+
+This user guide equips you with all tools to run, monitor, interpret, and evaluate the anomaly detection system. For advanced insights or regulatory needs, refer to the `docs/` directory and the exported explanation metrics.
+

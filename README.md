@@ -1,87 +1,60 @@
-Perfect — here’s your complete, clean, and polished `README.md` for your GitHub repo:
+# 📈 Financial Anomaly Detection with Explainable AI (FYP 2025)
+
+A real-time anomaly detection system for high-frequency financial data using an ensemble of Dense and LSTM autoencoders with SHAP-LIME hybrid explanations, adaptive thresholds, and regulator-ready reports.
 
 ---
 
-```markdown
-#  Real-Time Financial Anomaly Detection
+## 🔍 Project Overview
 
-![streamlit](https://img.shields.io/badge/UI-Streamlit-blue)
-![fastapi](https://img.shields.io/badge/API-FastAPI-green)
-![deployment](https://img.shields.io/badge/Deployment-Railway-purple)
-![status](https://img.shields.io/badge/Status-Production-brightgreen)
-
-A real-time anomaly detection system for high-frequency financial data using Autoencoders and LSTM-based deep learning models.
-
-> ⚡ Built for streaming, explainability, and reliability.
+- **Type:** Final Year Project — BSc Computer Science & AI, University of Sussex  
+- **Objective:** Detect and explain financial anomalies in real-time  
+- **Core Tech:** Python · TensorFlow · Streamlit · FastAPI · Alpaca API
 
 ---
 
-##  Live Demo
+## 🧠 Key Features
 
-- Streamlit Dashboard: **Real-time anomalies with model switching**
-- FastAPI Endpoint: [https://web-production-fefc.up.railway.app](https://web-production-fefc.up.railway.app)
-
----
-
-## 📦 Features
-
--  Real-time anomaly detection using Alpaca Market Data
-- Supports both **Autoencoder** and **LSTM Autoencoder** models
-- Streamlit dashboard with live log visualizations and MSE histograms
-- FastAPI deployed on Railway with endpoints for:
-  - `/` — Root check
-  - `/anomalies` — Latest anomaly data
-  - `/anomaly-summary` — Anomaly count and latest timestamp
-- Fallback mode for offline demo + testing
-- Fully tested pipeline: models, logs, streaming, and API
+- ✅ **Ensemble Detection**: Dense + LSTM Autoencoders  
+- ✅ **Adaptive Thresholding**: Market-aware anomaly scores  
+- ✅ **Explainability**: SHAP + LIME Hybrid Explanations  
+- ✅ **Regulator Mode**: Auto-saves JSON audit logs  
+- ✅ **Risk Scoring**: Quantifies severity of anomalies  
+- ✅ **Real-Time Streaming**: With Alpaca fallback  
+- ✅ **Evaluation Tools**: Fidelity, Sparsity, A/B testing
 
 ---
 
-## Tech Stack
+## 🏗️ Project Structure
 
-| Component     | Tool/Library                          |
-|---------------|----------------------------------------|
-| API           | FastAPI                                |
-| Dashboard     | Streamlit + Plotly                     |
-| ML Models     | TensorFlow / Keras                     |
-| Data Source   | Alpaca API (or fallback mode)          |
-| Deployment    | Railway (FastAPI) + Local (Streamlit)  |
-| Logging       | CSV-based streaming logs               |
-| Testing       | Pytest                                 |
+📁 `models/` — Training, Explainability, and Hybrid Ensemble  
+📁 `scripts/` — Evaluation, Benchmarking, Streaming Pipeline  
+📁 `visualization/` — Dashboards and Visual Explanations  
+📁 `tests/` — Unit, integration, and explanation tests  
+📁 `data/` — Synthetic data, evaluation scores, injected anomalies  
+📁 `logs/` — Live detections and SHAP-LIME reports  
+📁 `docs/` — Architecture, regulatory notes, and evaluation metrics  
+
+> System diagram in [`docs/architecture.md`](docs/architecture.md)
 
 ---
 
-##  Running Tests
+## 🚀 Getting Started
+
+### 1. Clone & install dependencies
 
 ```bash
-pytest tests/
-```
-
-Tests cover:
-
-- API endpoints
-- Model loading
-- Log format
-- Streaming scripts + fallback
-
----
-
-## Running Locally
-
-1. **Install requirements**
-
-```bash
+git clone https://github.com/your/repo.git
+cd fyp
 pip install -r requirements.txt
 ```
 
-2. **Run FastAPI**
+### 2. Run real-time anomaly detection
 
 ```bash
-# For API on Railway or local testing
-bash start.sh
+python scripts/stream_data.py
 ```
 
-3. **Run Streamlit Dashboard**
+### 3. Launch Streamlit dashboard
 
 ```bash
 streamlit run visualization/live_dashboard.py
@@ -89,32 +62,43 @@ streamlit run visualization/live_dashboard.py
 
 ---
 
-## 📂 Project Structure
+## 🧪 Evaluation & Testing
 
+Evaluate detection performance and explanation quality:
+
+```bash
+python scripts/evaluate_models.py
+python tests/test_with_synthetic_data.py
 ```
-├── models/                # Trained models and scalers (.h5, .pkl)
-├── logs/                  # Streaming anomaly logs (csv)
-├── scripts/               # Data streaming scripts (Autoencoder & LSTM)
-├── visualization/         # Streamlit dashboards
-├── tests/                 # Unit tests
-├── api.py                 # FastAPI app
-├── start.sh               # Startup script for Railway
-├── requirements.txt
-└── README.md              # You're here
-```
+
+### 📤 Exported Results:
+
+- `data/model_scores.csv` – Dense, LSTM, Ensemble comparison  
+- `data/explanation_metrics.csv` – Fidelity, Sparsity, Consistency  
+- `logs/live_anomalies.csv` – Streaming detections  
+- `logs/explanations/` – Saved SHAP-LIME JSON reports  
 
 ---
 
-## Future Work
+## 📂 Files of Interest
 
--  Integrate more financial symbols
-- WebSocket-based live updates
-- Extend to classification + anomaly types
+| File | Purpose |
+|------|---------|
+| `stream_data.py` | Main pipeline: real-time inference + logging |
+| `hybrid_explainer.py` | SHAP-LIME fusion explanation logic |
+| `evaluate_models.py` | Performance on synthetic benchmark |
+| `test_with_synthetic_data.py` | Inject + evaluate synthetic anomalies |
+| `live_dashboard.py` | Streamlit UI for real-time anomalies |
+| `logs/explanations/` | Regulator-ready SHAP-LIME reports |
 
 ---
 
-## Author
+## 🚨 Innovation Highlights
 
-**Aya Bilal** — Final Year Project @ University of Sussex
+- 💡 SHAP-LIME hybrid interpretability
+- 📊 Adaptive rolling anomaly thresholds
+- 🧪 Synthetic anomaly injection for robust testing
+- 🧠 Real-time ensemble scoring
+- 📝 Regulator mode with JSON audit trails
 
 ---
