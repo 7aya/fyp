@@ -214,10 +214,12 @@ def compute_ensemble_anomaly_score(input_data, scaler_dense, model_dense, scaler
     Compute an ensemble anomaly score by combining Dense and LSTM Autoencoder outputs.
     """
     # ---- Preprocess for Dense ----
+    # Scale input data and compute MSE from dense autoencoder
     scaled_dense = scaler_dense.transform(input_data)
     mse_dense = np.mean(np.square(model_dense.predict(scaled_dense, verbose=0) - scaled_dense), axis=1)
 
     # ---- Preprocess for LSTM ----
+    # Expand input to 3D sequences and scale for LSTM model input
     # Reshape to 3D: (batch, timesteps, features)
     batch_size, n_features = input_data.shape
     seq_lstm = np.tile(input_data, (1, timesteps)).reshape(batch_size, timesteps, n_features)
@@ -227,6 +229,7 @@ def compute_ensemble_anomaly_score(input_data, scaler_dense, model_dense, scaler
     mse_lstm = np.mean(np.square(model_lstm.predict(scaled_lstm, verbose=0) - scaled_lstm), axis=(1, 2))
 
     # ---- Combine Anomaly Scores ----
+    # Use equal-weighted average of Dense and LSTM MSEs
     # Weighted average (can tune weights later)
     ensemble_score = 0.5 * mse_dense + 0.5 * mse_lstm
     return ensemble_score
@@ -234,6 +237,7 @@ def compute_ensemble_anomaly_score(input_data, scaler_dense, model_dense, scaler
 def compute_adaptive_threshold(mse_series, window_size=50, multiplier=3):
     """
     Computes an adaptive threshold using rolling statistics.
+    Rolling mean + 3*std = adaptive threshold that adjusts to market conditions
     """
     rolling_mean = mse_series.rolling(window=window_size).mean()
     rolling_std = mse_series.rolling(window=window_size).std()
@@ -358,6 +362,7 @@ def save_explanation_report(symbol, timestamp, input_vector, shap_lime_dict, mse
         json.dump(explanation, f, indent=4)
 
 
+# Periodically polls market data and processes each batch for anomalies
 def main():
     """
         Main loop that streams market data, detects anomalies using ensemble models,
@@ -380,8 +385,9 @@ def main():
         try:
             df = fetch_latest_bars()
             if df is not None and not df.empty:
+                # Measure processing latency for throughput evaluation
                 start_time = timeit.default_timer()
-
+                # Ensemble anomaly detection with adaptive thresholding and risk scoring
                 is_anomaly, mse, risk_scores = detect_anomaly(df[FEATURE_COLUMNS])
                 df["is_anomaly"] = is_anomaly
                 df["mse"] = mse
@@ -399,7 +405,7 @@ def main():
                     logger.info(
                         f"📊 Avg Latency: {avg_latency:.4f}s | Anomaly Rate: {anomaly_rate:.2f}% | Throughput: {total_processed} bars")
 
-                # Save results to log
+                # Export SHAP-LIME explanation to /logs/explanations for regulatory traceability
                 df.to_csv(log_path, mode="a", index=False, header=False)
 
                 # Report anomalies
@@ -429,7 +435,7 @@ def main():
                             risk_score=row["risk_score"]
                         )
 
-                        # Optionally check for model drift
+                        # Check for model drift by comparing rolling MSE trends
                         if detect_model_drift(pd.Series(mse)):
                             logger.warning("⚠️ Model drift detected! Consider retraining.")
 

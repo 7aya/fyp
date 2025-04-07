@@ -4,18 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="added docstrings">
+    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="updated docs and readme">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/explanation_metrics.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/explanation_metrics.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/architecture.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/architecture.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/evaluation_metrics.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/evaluation_metrics.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/regulatory_compliance.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/regulatory_compliance.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/user_guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/user_guide.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/live_anomalies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/logs/live_anomalies.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/anomaly_detection_experiment.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/anomaly_detection_experiment.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/explainability_experiment.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/explainability_experiment.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/performance_analysis.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/performance_analysis.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/stream_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stream_data.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -152,7 +144,7 @@
       <option name="presentableId" value="Default" />
       <updated>1741963266022</updated>
       <workItem from="1741963268823" duration="8954000" />
-      <workItem from="1742080055402" duration="85720000" />
+      <workItem from="1742080055402" duration="87290000" />
     </task>
     <task id="LOCAL-00001" summary="new">
       <option name="closed" value="true" />
@@ -250,7 +242,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743951211127</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="updated docs and readme">
+      <option name="closed" value="true" />
+      <created>1744033827454</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1744033827454</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -275,7 +275,8 @@
     <MESSAGE value="Explanation Evaluation Metrics and Synthetic Anomaly Injection for Controlled Testing" />
     <MESSAGE value="cleanup files and organisation" />
     <MESSAGE value="added docstrings" />
-    <option name="LAST_COMMIT_MESSAGE" value="added docstrings" />
+    <MESSAGE value="updated docs and readme" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated docs and readme" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

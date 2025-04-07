@@ -2,9 +2,9 @@
 hybrid_explainer.py
 
 Combines SHAP and LIME to generate hybrid explanations for individual data points.
-Useful for interpreting model predictions in high-frequency financial time-series data.
+Supports both 2D (Dense AE) and 3D (LSTM AE) time-series models.
+Includes functions for temporal SHAP visualizations and a test harness.
 """
-
 
 import shap
 import traceback
@@ -31,22 +31,8 @@ except ImportError:
 
 def create_prediction_function(model, scaler, expected_timesteps=None):
     """
-    Create a prediction function for the anomaly detection model.
-
-    If the model expects 3D input (e.g., (None, timesteps, features)) and
-    a 2D input is provided, this function replicates the input to match the expected shape.
-
-    Parameters:
-        model : tf.keras.Model
-            The trained autoencoder model.
-        scaler : StandardScaler
-            The scaler used to preprocess data.
-        expected_timesteps : int or None, optional
-            The number of timesteps to replicate for 2D inputs.
-
-    Returns:
-        function: A prediction function that takes raw input data and returns anomaly scores.
-    """
+        Wraps prediction logic to support 2D and 3D inputs, handling scaling and reshaping.
+        """
     def predict_fn(x):
         try:
             exp_shape = model.input_shape  # e.g., (None, 10, 5) or (None, 5)
@@ -77,11 +63,7 @@ def create_prediction_function(model, scaler, expected_timesteps=None):
 
 def _prepare_input(input_vector, expected_timesteps, model):
     """
-    Prepare the input vector.
-
-    If the model expects 3D input and expected_timesteps is provided,
-    replicate the 2D input to form a sequence of shape (1, expected_timesteps, n_features).
-    Otherwise, return a 2D array.
+    Converts a single input vector into model-compatible 2D or 3D format.
     """
     if isinstance(input_vector, pd.Series):
         arr = input_vector.values.reshape(1, -1)
@@ -97,7 +79,7 @@ def _prepare_input(input_vector, expected_timesteps, model):
 
 def generate_shap_values(model, scaler, input_vector, feature_names, num_samples=100, expected_timesteps=None):
     """
-    Generate SHAP values for explaining an anomaly.
+       Generates SHAP values using KernelExplainer for a single input.
     """
     try:
         input_array = _prepare_input(input_vector, expected_timesteps, model)
@@ -129,7 +111,9 @@ def generate_shap_values(model, scaler, input_vector, feature_names, num_samples
 
 
 def generate_lime_values(model, scaler, input_vector, feature_names, num_samples=5000, expected_timesteps=None):
-
+    """
+    Generates LIME explanation values for a single input.
+    """
     if not LIME_AVAILABLE:
         return {feature: 0.0 for feature in feature_names}
     try:
@@ -176,21 +160,7 @@ def generate_lime_values(model, scaler, input_vector, feature_names, num_samples
 
 def combine_explanations(shap_dict, lime_dict, feature_names, combine_method="weighted_average"):
     """
-    Combine SHAP and LIME explanations.
-
-    Parameters:
-        shap_dict: dict
-            Dictionary with SHAP values.
-        lime_dict: dict
-            Dictionary with LIME values.
-        feature_names: list
-            List of feature names.
-        combine_method: str, optional
-            Method to combine explanations ("weighted_average", "max_abs", or "average").
-
-    Returns:
-        combined_dict: dict
-            Dictionary with combined explanation values.
+    Combines SHAP and LIME using weighted, average, or max-abs.
     """
     for feature in feature_names:
         if feature not in shap_dict:
@@ -208,11 +178,9 @@ def combine_explanations(shap_dict, lime_dict, feature_names, combine_method="we
 
 def generate_shap_lime_hybrid(model, scaler, input_vector, feature_names, combine_method="weighted_average", expected_timesteps=None):
     """
-        Generate a hybrid explanation by combining SHAP and LIME values
-        for a single input sample passed to a time-series model.
-
-        Returns a dictionary with SHAP, LIME, and combined contributions.
-        """
+       Full SHAP-LIME hybrid explanation for a single input vector.
+       Returns per-feature contributions and metadata.
+       """
     try:
         shap_dict, anomaly_score = generate_shap_values(model, scaler, input_vector, feature_names, expected_timesteps=expected_timesteps)
         lime_dict = generate_lime_values(model, scaler, input_vector, feature_names, expected_timesteps=expected_timesteps)
@@ -299,6 +267,9 @@ def _test():
 
 
 def compute_temporal_shap_sequence(model, scaler, input_vector, feature_names, timesteps=10):
+    """
+       Generates SHAP values per timestep for a repeated input (temporal heatmap).
+       """
     try:
         # Step 1: Replicate the input vector to form a sequence (10 timesteps)
         reshaped_seq = np.tile(input_vector.reshape(1, -1), (timesteps, 1))  # (10, 5)
@@ -325,6 +296,9 @@ def compute_temporal_shap_sequence(model, scaler, input_vector, feature_names, t
 
 
 def plot_temporal_shap_heatmap(shap_values_sequence, feature_names, timestamps):
+    """
+        Visualize SHAP contributions over time using a heatmap.
+        """
     if isinstance(shap_values_sequence, list):
         shap_values_sequence = np.array(shap_values_sequence)
 
