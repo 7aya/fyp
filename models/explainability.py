@@ -38,9 +38,9 @@ def load_model_and_data():
 
     data_scaled = scaler.transform(df)
 
-    print(f"✅ Loaded Autoencoder from {model_path}")
-    print(f"✅ Loaded Scaler from {scaler_path}")
-    print(f"✅ Loaded Data from {data_path}")
+    print(f"Loaded Autoencoder from {model_path}")
+    print(f"Loaded Scaler from {scaler_path}")
+    print(f"Loaded Data from {data_path}")
 
     return autoencoder, scaler, original_data, data_scaled
 
@@ -49,17 +49,17 @@ def explain_with_shap(autoencoder, data_scaled, original_data, scaler):
     """
     Use SHAP to explain the Autoencoder's anomaly detection.
     """
-    print("🔍 Generating SHAP explanations...")
+    print("Generating SHAP explanations...")
 
     # Check that scaler is defined
     if scaler is None:
-        raise ValueError("❌ Error: Scaler is not defined!")
+        raise ValueError("Error: Scaler is not defined!")
 
-    #  Ensure SHAP receives properly scaled data
+    # Make sure SHAP receives properly scaled data
     explainer = shap.KernelExplainer(autoencoder.predict, data_scaled[:100])
     shap_values = explainer.shap_values(data_scaled[:5])
 
-    #  Ensure proper shape
+    # Checks proper shape
     shap_values = np.array(shap_values)
     if shap_values.ndim == 3:
         shap_values = np.mean(shap_values, axis=1)
@@ -68,7 +68,7 @@ def explain_with_shap(autoencoder, data_scaled, original_data, scaler):
     df_scaled = pd.DataFrame(data_scaled[:5], columns=feature_names[: data_scaled.shape[1]])
 
     shap.summary_plot(shap_values, df_scaled)
-    print("✅ SHAP explanations generated successfully.")
+    print("SHAP explanations generated successfully.")
 
 
 

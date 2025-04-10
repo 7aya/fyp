@@ -8,18 +8,18 @@ from models.hybrid_explainer import generate_shap_lime_hybrid
 
 
 def test_generate_shap_lime_hybrid():
-    # ===  Resolve base paths
+    # Resolve base paths
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     log_path = os.path.join(base_dir, "logs", "live_anomalies.csv")
     model_path = os.path.join(base_dir, "models", "autoencoder.h5")
     scaler_path = os.path.join(base_dir, "models", "scaler.pkl")
 
-    # ===  Check that necessary files exist
+    # Check that necessary files exist
     assert os.path.exists(log_path), f"Missing log file: {log_path}"
     assert os.path.exists(model_path), f"Missing model file: {model_path}"
     assert os.path.exists(scaler_path), f"Missing scaler file: {scaler_path}"
 
-    # ===  Load anomaly data safely
+    # Load anomaly data safely
     df = pd.read_csv(log_path, on_bad_lines="skip")
     df = df[df["is_anomaly"].astype(str).str.lower().isin(["true", "1", "yes", "y"])]
     assert not df.empty, "No anomalies found in the log file."
@@ -28,11 +28,11 @@ def test_generate_shap_lime_hybrid():
     feature_cols = ["Open", "High", "Low", "Close", "Volume"]
     input_vector = anomaly[feature_cols]
 
-    # === Load model and scaler
+    # Load model and scaler
     model = tf.keras.models.load_model(model_path, compile=False)
     scaler = joblib.load(scaler_path)
 
-    # ===  Run hybrid explanation
+    # Run hybrid explanation
     hybrid_output = generate_shap_lime_hybrid(model, scaler, input_vector, feature_cols)
 
     # Test structure and types

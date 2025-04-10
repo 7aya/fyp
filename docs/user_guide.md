@@ -1,24 +1,24 @@
-# 🧭 User Guide
+# User Guide
 
 This guide provides an overview of how to use the anomaly detection system, covering setup, live monitoring, and interpretation of results.
 
 ---
 
-## 🚀 1. Getting Started
+## 1. Getting Started
 
-### ⚙️ Requirements
+### Requirements
 Ensure the following are installed:
 - Python ≥ 3.9
 - `tensorflow`, `joblib`, `pandas`, `matplotlib`, `shap`, `lime`, `fastapi`, `streamlit`, `alpaca-py`
 
-### 📦 Installation
+### Installation
 ```bash
 git clone https://github.com/yourusername/fyp-anomaly-detection.git
 cd fyp-anomaly-detection
 pip install -r requirements.txt
 ```
 
-### 🔐 Environment Variables
+### Environment Variables
 Set Alpaca credentials:
 ```bash
 export ALPACA_API_KEY=your_key
@@ -29,9 +29,9 @@ Or add them to a `.env` file if using a runner script.
 
 ---
 
-## 🧠 2. Running the System
+## 2. Running the System
 
-### 📡 Real-Time Anomaly Detection
+### Real-Time Anomaly Detection
 To launch the real-time streaming pipeline:
 ```bash
 python scripts/stream_data.py
@@ -39,7 +39,7 @@ python scripts/stream_data.py
 
 If the market is closed, the system will automatically fallback to synthetic demo data.
 
-### 📊 Web Dashboard (Optional)
+### Web Dashboard (Optional)
 Launch the Streamlit interface:
 ```bash
 streamlit run visualization/live_dashboard.py
@@ -52,9 +52,9 @@ Features:
 
 ---
 
-## 📈 3. Interpreting Results
+## 3. Interpreting Results
 
-### ✅ Log File
+### Log File
 Detected anomalies are saved to:
 ```
 logs/live_anomalies.csv
@@ -66,7 +66,7 @@ Each row includes:
 - Mean squared error (MSE)
 - Risk score (scaled anomaly severity)
 
-### 🧾 Explanations
+### Explanations
 Each anomaly also has an explanation file:
 ```
 logs/explanations/{symbol}_{timestamp}.json
@@ -97,7 +97,7 @@ Example:
 
 ---
 
-## 🛠 4. Optional Features
+## 4. Optional Features
 
 | Feature                     | Command                                           |
 |-----------------------------|---------------------------------------------------|
@@ -108,7 +108,7 @@ Example:
 
 ---
 
-## 👥 Stakeholder Use Cases
+## Stakeholder Use Cases
 
 - **Analyst** – Monitors anomalies and interprets insights via the dashboard.
 - **Compliance Officer** – Reviews regulatory explanation logs in `/logs/explanations/` for auditability.
@@ -117,7 +117,7 @@ Example:
 
 ---
 
-## 📎 Helpful Files
+## Helpful Files
 
 | Path                               | Purpose                                     |
 |------------------------------------|---------------------------------------------|
@@ -129,7 +129,7 @@ Example:
 
 ---
 
-## 📌 Troubleshooting
+## Troubleshooting
 
 | Problem                      | Fix                                               |
 |------------------------------|----------------------------------------------------|
@@ -139,7 +139,7 @@ Example:
 
 ---
 
-## ✅ Summary
+## Summary
 
 This user guide equips you with all tools to run, monitor, interpret, and evaluate the anomaly detection system. For advanced insights or regulatory needs, refer to the `docs/` directory and the exported explanation metrics.
 

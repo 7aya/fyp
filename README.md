@@ -1,10 +1,10 @@
-# 📈 Financial Anomaly Detection with Explainable AI (FYP 2025)
+# Financial Anomaly Detection with Explainable AI
 
 A real-time anomaly detection system for high-frequency financial data using an ensemble of Dense and LSTM autoencoders with SHAP-LIME hybrid explanations, adaptive thresholds, and regulator-ready reports.
 
 ---
 
-## 🔍 Project Overview
+## Project Overview
 
 - **Type:** Final Year Project — BSc Computer Science & AI, University of Sussex  
 - **Objective:** Detect and explain financial anomalies in real-time  
@@ -12,33 +12,33 @@ A real-time anomaly detection system for high-frequency financial data using an 
 
 ---
 
-## 🧠 Key Features
+## Key Features
 
-- ✅ **Ensemble Detection**: Dense + LSTM Autoencoders  
-- ✅ **Adaptive Thresholding**: Market-aware anomaly scores  
-- ✅ **Explainability**: SHAP + LIME Hybrid Explanations  
-- ✅ **Regulator Mode**: Auto-saves JSON audit logs  
-- ✅ **Risk Scoring**: Quantifies severity of anomalies  
-- ✅ **Real-Time Streaming**: With Alpaca fallback  
-- ✅ **Evaluation Tools**: Fidelity, Sparsity, A/B testing
+- **Ensemble Detection**: Dense + LSTM Autoencoders  
+- **Adaptive Thresholding**: Market-aware anomaly scores  
+- **Explainability**: SHAP + LIME Hybrid Explanations  
+- **Regulator Mode**: Auto-saves JSON audit logs  
+- **Risk Scoring**: Quantifies severity of anomalies  
+- **Real-Time Streaming**: With Alpaca fallback  
+- **Explanation Metrics**: Fidelity, Sparsity, Consistencyg
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
-📁 `models/` — Training, Explainability, and Hybrid Ensemble  
-📁 `scripts/` — Evaluation, Benchmarking, Streaming Pipeline  
-📁 `visualization/` — Dashboards and Visual Explanations  
-📁 `tests/` — Unit, integration, and explanation tests  
-📁 `data/` — Synthetic data, evaluation scores, injected anomalies  
-📁 `logs/` — Live detections and SHAP-LIME reports  
-📁 `docs/` — Architecture, regulatory notes, and evaluation metrics  
+`models/` — Training, Explainability, and Hybrid Ensemble  
+`scripts/` — Evaluation, Benchmarking, Streaming Pipeline  
+`visualization/` — Dashboards and Visual Explanations  
+`tests/` — Unit, integration, and explanation tests  
+`data/` — Synthetic data, evaluation scores, injected anomalies  
+`logs/` — Live detections and SHAP-LIME reports  
+`docs/` — Architecture, regulatory notes, and evaluation metrics  
 
 > System diagram in [`docs/architecture.md`](docs/architecture.md)
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### 1. Clone & install dependencies
 
@@ -62,7 +62,7 @@ streamlit run visualization/live_dashboard.py
 
 ---
 
-## 🧪 Evaluation & Testing
+## Evaluation & Testing
 
 Evaluate detection performance and explanation quality:
 
@@ -71,7 +71,7 @@ python scripts/evaluate_models.py
 python tests/test_with_synthetic_data.py
 ```
 
-### 📤 Exported Results:
+### Exported Results:
 
 - `data/model_scores.csv` – Dense, LSTM, Ensemble comparison  
 - `data/explanation_metrics.csv` – Fidelity, Sparsity, Consistency  
@@ -80,7 +80,7 @@ python tests/test_with_synthetic_data.py
 
 ---
 
-## 📂 Files of Interest
+## Files of Interest
 
 | File | Purpose |
 |------|---------|
@@ -93,12 +93,12 @@ python tests/test_with_synthetic_data.py
 
 ---
 
-## 🚨 Innovation Highlights
+## Innovation Highlights
 
-- 💡 SHAP-LIME hybrid interpretability
-- 📊 Adaptive rolling anomaly thresholds
-- 🧪 Synthetic anomaly injection for robust testing
-- 🧠 Real-time ensemble scoring
-- 📝 Regulator mode with JSON audit trails
+- SHAP-LIME hybrid interpretability
+- Adaptive rolling anomaly thresholds
+- Synthetic anomaly injection for robust testing
+- Real-time ensemble scoring
+- Regulator mode with JSON audit trails
 
 ---

@@ -1,11 +1,11 @@
 
-# 📐 System Architecture
+# System Architecture
 
 This project presents a real-time anomaly detection system for high-frequency financial data using ensemble deep learning models (Dense and LSTM Autoencoders) and explainability via SHAP and LIME.
 
 ---
 
-## 🧱 Key Components
+## Key Components
 
 | Component                  | Description                                                                 |
 |----------------------------|-----------------------------------------------------------------------------|
@@ -20,7 +20,7 @@ This project presents a real-time anomaly detection system for high-frequency fi
 
 ---
 
-## 🔄 Real-Time Processing Pipeline
+## Real-Time Processing Pipeline
 
 ```plaintext
 ┌───────────────┐
@@ -53,7 +53,7 @@ This project presents a real-time anomaly detection system for high-frequency fi
 ```
 
 
-## ⚙️ Technologies Used
+## Technologies Used
 
 | Layer                    | Technology             |
 |--------------------------|------------------------|
@@ -68,7 +68,7 @@ This project presents a real-time anomaly detection system for high-frequency fi
 
 ---
 
-## 🧠 Model Summary
+## Model Summary
 
 - **Dense Autoencoder**: Learns normal behaviour from flattened price/volume data.
 - **LSTM Autoencoder**: Captures sequential patterns over a 10-timestep window.
@@ -77,7 +77,7 @@ This project presents a real-time anomaly detection system for high-frequency fi
 
 ---
 
-## 📁 Logs & Artifacts
+## Logs & Artifacts
 
 | Output                           | Description                            |
 |----------------------------------|----------------------------------------|
@@ -87,10 +87,10 @@ This project presents a real-time anomaly detection system for high-frequency fi
 
 ---
 
-## 🧪 Offline + Real-Time Compatible
+## Offline + Real-Time Compatible
 
 The architecture supports:
-- ✅ Synthetic + preprocessed test mode (for reproducibility).
-- ✅ Real-time streaming from market feed.
-- ✅ Fall-back and drift detection mechanisms.
+- Synthetic + preprocessed test mode (for reproducibility).
+- Real-time streaming from market feed.
+- Fall-back and drift detection mechanisms.
 

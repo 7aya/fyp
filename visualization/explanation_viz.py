@@ -5,8 +5,7 @@ import pandas as pd
 import joblib
 import tensorflow as tf
 import matplotlib
-
-matplotlib.use("Agg")  # Use non-interactive backend for image export
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
@@ -36,7 +35,7 @@ def visualize_shap(autoencoder, data_scaled, feature_names, save_path=None):
     """
     Generate and optionally export SHAP summary plot.
     """
-    print("🔍 Generating SHAP visualizations...")
+    print(" Generating SHAP visualizations...")
 
     explainer = shap.KernelExplainer(autoencoder.predict, data_scaled[:100])
     shap_values = explainer.shap_values(data_scaled[:5])
@@ -53,7 +52,7 @@ def visualize_shap(autoencoder, data_scaled, feature_names, save_path=None):
     if save_path:
         os.makedirs(os.path.dirname(save_path), exist_ok=True)
         plt.savefig(save_path, bbox_inches="tight")
-        print(f"✅ SHAP summary plot exported to {save_path}")
+        print(f"SHAP summary plot exported to {save_path}")
     else:
         plt.show()
 

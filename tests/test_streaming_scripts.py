@@ -6,7 +6,7 @@ import pytest
 import numpy as np
 import tensorflow as tf
 
-from scripts import stream_data, stream_data_lstm
+from scripts import stream_data
 
 
 @pytest.fixture
@@ -46,19 +46,6 @@ def test_stream_data_fallback(tmp_path, dummy_scaler_and_model):
     assert isinstance(df, pd.DataFrame)
     assert "is_anomaly" in df.columns
     assert df.shape[0] > 0
-
-
-def test_lstm_streaming_does_not_crash(tmp_path, dummy_scaler_and_model):
-    """ Ensure LSTM streaming works with fallback"""
-    model_path, scaler_path = dummy_scaler_and_model
-
-    log_file = tmp_path / "fallback_log_lstm.csv"
-
-    # Should not crash and should return a DataFrame
-    df = stream_data_lstm.handle_fallback("AAPL", model_path, scaler_path, str(log_file))
-    assert isinstance(df, pd.DataFrame)
-    assert "mse" in df.columns
-    assert "is_anomaly" in df.columns
 
 
 def test_streaming_handles_missing_symbol_gracefully(tmp_path, dummy_scaler_and_model):

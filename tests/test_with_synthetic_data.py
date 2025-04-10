@@ -44,12 +44,12 @@ def evaluate(df, label_column):
     X = df[FEATURE_COLUMNS].values
     y_true = df[label_column].values if label_column in df.columns else np.zeros(len(X))
 
-    # --- Dense ---
+    # Dense
     scaled_dense = dense_scaler.transform(X)
     reconstructed_dense = dense_model.predict(scaled_dense, verbose=0)
     mse_dense = np.mean(np.square(scaled_dense - reconstructed_dense), axis=1)
 
-    # --- LSTM ---
+    # LSTM
     batch_size, n_features = X.shape
     timesteps = 10
     seq = np.tile(X, (1, timesteps)).reshape(batch_size, timesteps, n_features)
@@ -58,7 +58,7 @@ def evaluate(df, label_column):
     reconstructed_seq = lstm_model.predict(scaled_seq, verbose=0)
     mse_lstm = np.mean(np.square(scaled_seq - reconstructed_seq), axis=(1, 2))
 
-    # --- Ensemble ---
+    # Ensemble
     mse_ens = 0.5 * mse_dense + 0.5 * mse_lstm
     threshold = np.percentile(mse_ens, 95)
     y_pred = mse_ens > threshold
@@ -71,23 +71,24 @@ def evaluate(df, label_column):
 
 
 def run():
-    print("📂 Loading synthetic datasets...")
+    print("Loading synthetic datasets...")
     df_clean = pd.read_csv("data/sample_clean_data.csv")
     df_anomalous = pd.read_csv("data/sample_with_anomalies.csv")
-
-    df_anomalous["is_anomaly"] = [0] * len(df_anomalous)  # initialize all as non-anomalies
-    df_anomalous.loc[np.random.choice(df_anomalous.index, size=10, replace=False), "is_anomaly"] = 1  # inject anomalies
+    # initialise all as non-anomalies
+    df_anomalous["is_anomaly"] = [0] * len(df_anomalous)
+    # inject anomalies
+    df_anomalous.loc[np.random.choice(df_anomalous.index, size=10, replace=False), "is_anomaly"] = 1
     df_anomalous.to_csv("data/sample_with_anomalies.csv", index=False)
 
-    print("📊 Evaluating on clean data:")
+    print("Evaluating on clean data:")
     p, r, f, _, _ = evaluate(df_clean, label_column="is_anomaly" if "is_anomaly" in df_clean.columns else "")
-    print(f"✅ Clean → Precision: {p:.2f}, Recall: {r:.2f}, F1: {f:.2f}")
+    print(f"Clean → Precision: {p:.2f}, Recall: {r:.2f}, F1: {f:.2f}")
 
-    print("\n📊 Evaluating on data with injected anomalies:")
+    print("\nEvaluating on data with injected anomalies:")
     p, r, f, scores, y_true = evaluate(df_anomalous, label_column="is_anomaly")
-    print(f"⚠️ Anomalous → Precision: {p:.2f}, Recall: {r:.2f}, F1: {f:.2f}")
+    print(f"Anomalous → Precision: {p:.2f}, Recall: {r:.2f}, F1: {f:.2f}")
 
-    print("\n🔍 SHAP-LIME Hybrid Explanation for top anomaly:")
+    print("\nSHAP-LIME Hybrid Explanation for top anomaly:")
     top_idx = np.argmax(scores)
     input_vector = df_anomalous.iloc[top_idx][FEATURE_COLUMNS]
     explanation = generate_shap_lime_hybrid(
@@ -100,7 +101,7 @@ def run():
     for feature in FEATURE_COLUMNS:
         print(f"{feature}: SHAP={explanation[feature]['shap']:.3f}, LIME={explanation[feature]['lime']:.3f}, Combined={explanation[feature]['combined']:.3f}")
 
-    # === Export metrics to CSV ===
+    # Export metrics to CSV
     metrics_output_path = os.path.join(BASE_DIR, "data", "synthetic_test_results.csv")
     with open(metrics_output_path, mode="w", newline="") as f:
         writer = csv.writer(f)
@@ -108,7 +109,7 @@ def run():
         writer.writerow(["Clean", round(p, 2), round(r, 2), round(f, 2)])
         writer.writerow(["Injected Anomalies", round(p, 2), round(r, 2), round(f, 2)])
 
-    print(f"\n✅ Exported test metrics to: {metrics_output_path}")
+    print(f"\nExported test metrics to: {metrics_output_path}")
 
 
 if __name__ == "__main__":

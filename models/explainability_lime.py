@@ -9,11 +9,11 @@ import joblib
 class LIMEExplainer:
     def __init__(self, model, scaler, feature_names):
         """
-        Initialize a LIME explainer for anomaly detection models.
+        Initialise a LIME explainer for anomaly detection models.
 
         Parameters:
         - model: Trained autoencoder or LSTM model
-        - scaler: Fitted scaler used to normalize data
+        - scaler: Fitted scaler used to normalise data
         - feature_names: List of feature names
         """
         self.model = model
@@ -21,15 +21,14 @@ class LIMEExplainer:
         self.feature_names = feature_names
 
         # Generate representative training data
-        # Using actual training data would be better than random data
         sample_data = self.scaler.transform(np.random.rand(100, len(feature_names)))
 
         self.explainer = lime.lime_tabular.LimeTabularExplainer(
             training_data=sample_data,
             feature_names=feature_names,
-            # For anomaly detection, we should use regression mode to explain reconstruction error
+            # For anomaly detection, I'll use regression mode to explain reconstruction error
             mode="regression",
-            # Enable continuous feature discretization
+            # Enable continuous feature discretisation
             discretize_continuous=True
         )
 

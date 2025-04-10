@@ -11,11 +11,10 @@ streamlit
 plotly
 psutil
 gunicorn
-Flask
-gunicorn
 joblib
 uvicorn
 fastapi
 pyyaml
 pytest
-lime
+scipy
+alpaca-py

@@ -1,10 +1,10 @@
-# 📊 Evaluation Metrics
+# Evaluation Metrics
 
 This section outlines the key quantitative metrics used to evaluate model performance, explanation quality, and system reliability for the real-time financial anomaly detection system.
 
 ---
 
-## 🔍 1. Model Performance Metrics
+## 1. Model Performance Metrics
 
 Each model (Dense Autoencoder, LSTM Autoencoder, and Ensemble) is evaluated using standard classification metrics, computed against synthetic data with ground-truth anomalies:
 
@@ -20,11 +20,11 @@ Recall    = TP / (TP + FN)
 F1        = 2 * (Precision * Recall) / (Precision + Recall)
 ```
 
-✔ Results exported to: `data/model_scores.csv`
+Results exported to: `data/model_scores.csv`
 
 ---
 
-## 🧠 2. Explanation Evaluation (SHAP-LIME)
+## 2. Explanation Evaluation (SHAP-LIME)
 
 To ensure explanations are both trustworthy and useful for regulators and stakeholders, we compute the following:
 
@@ -34,11 +34,11 @@ To ensure explanations are both trustworthy and useful for regulators and stakeh
 | **Sparsity**   | Percentage of features with negligible attribution (simplicity of output). |
 | **Consistency**| Average difference between SHAP and LIME values across top features.       |
 
-✔ Results exported to: `data/explanation_metrics.csv`
+Results exported to: `data/explanation_metrics.csv`
 
 ---
 
-## 🧪 3. Synthetic Testing
+## 3. Synthetic Testing
 
 Synthetic anomalies are injected into otherwise clean data to simulate real-world market shocks:
 
@@ -50,13 +50,13 @@ This allows the model to be evaluated in a **controlled yet realistic environmen
 - Detection accuracy on injected anomalies
 - Robustness to false positives
 
-✔ Sample files:
+Sample files:
 - `data/sample_clean_data.csv`
 - `data/sample_with_anomalies.csv`
 
 ---
 
-## ⚡ 4. System-Level Metrics
+## 4. System-Level Metrics
 
 During live streaming mode (`scripts/stream_data.py`), the following are logged:
 
@@ -67,13 +67,13 @@ During live streaming mode (`scripts/stream_data.py`), the following are logged:
 | **Anomaly Rate** | % of bars flagged as anomalous               |
 | **Drift Alerts** | Triggered when model error distribution shifts|
 
-✔ Real-time logs:
+Real-time logs:
 - `logs/performance.log`
 - Console logs printed every 5-bar window
 
 ---
 
-## 📈 Visualisations
+## Visualisations
 
 Evaluation results are also visualised for clarity:
 
@@ -83,7 +83,7 @@ Evaluation results are also visualised for clarity:
 
 ---
 
-## 📁 Artifacts Produced
+## Artifacts Produced
 
 | File                                | Purpose                        |
 |-------------------------------------|--------------------------------|

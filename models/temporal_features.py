@@ -51,19 +51,19 @@ if __name__ == "__main__":
 
     #  If 'timestamp' is missing, reload from `raw_data.csv`
     if "timestamp" not in df.columns:
-        print("⚠️ Warning: 'timestamp' missing in processed data! Trying to reload from raw data...")
+        print("Warning: 'timestamp' missing in processed data! Trying to reload from raw data...")
         if os.path.exists(raw_data_path):
             df_raw = pd.read_csv(raw_data_path)
             if "timestamp" in df_raw.columns:
                 df["timestamp"] = df_raw["timestamp"]
-                print("✅ Restored 'timestamp' column from raw data.")
+                print("Restored 'timestamp' column from raw data.")
             else:
-                raise ValueError("❌ Error: 'timestamp' column is missing from both processed and raw datasets!")
+                raise ValueError("Error: 'timestamp' column is missing from both processed and raw datasets!")
         else:
-            raise ValueError("❌ Error: Neither processed nor raw data contains 'timestamp' column!")
+            raise ValueError("Error: Neither processed nor raw data contains 'timestamp' column!")
 
     df = add_temporal_features(df)
 
     #  Save the fixed dataset
     df.to_csv(output_path, index=False)
-    print(f"✅ Temporal features added successfully! Saved to {output_path}")
+    print(f"Temporal features added successfully! Saved to {output_path}")

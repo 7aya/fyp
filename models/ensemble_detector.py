@@ -1,9 +1,12 @@
 """
 ensemble_detector.py
 
-Implements anomaly score fusion logic by combining predictions from
-multiple autoencoders into a unified ensemble score.
+This module implements anomaly score fusion by aggregating predictions
+from multiple autoencoder-based models (e.g., Dense and LSTM architectures)
+into a unified ensemble score. Additionally, it supports adaptive
+thresholding for detecting anomalies dynamically.
 """
+
 
 import numpy as np
 import pandas as pd
@@ -41,7 +44,7 @@ def get_anomaly_score(model, scaler, X, is_lstm=False, timesteps=10):
 def predict_anomaly_scores_ensemble(X, model_dense, scaler_dense, model_lstm, scaler_lstm, timesteps=10):
     scores_dense = get_anomaly_score(model_dense, scaler_dense, X, is_lstm=False)
     scores_lstm = get_anomaly_score(model_lstm, scaler_lstm, X, is_lstm=True, timesteps=timesteps)
-    return (scores_dense + scores_lstm) / 2  # simple average, can be weighted later
+    return (scores_dense + scores_lstm) / 2
 
 def adaptive_thresholding(scores, window=50, multiplier=3):
     """Detect anomalies using rolling stats (like z-score method)"""

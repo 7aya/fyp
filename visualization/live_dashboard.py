@@ -28,12 +28,13 @@ try:
         plot_temporal_shap_heatmap,
     )
 except ImportError:
-    st.error("❌ Could not import hybrid_explainer. Make sure the file exists in the models directory.")
+    st.error("Could not import hybrid_explainer. Make sure the file exists in the models directory.")
 
 # === Configuration ===
 base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEBUG = True
-VERBOSE_DEBUG = True  # Set to True for extreme debugging
+# Set to True for extreme debugging
+VERBOSE_DEBUG = True
 feature_cols = ["Open", "High", "Low", "Close", "Volume"]
 
 
@@ -57,7 +58,7 @@ def highlight_top_contributor(combined_df):
 
 def export_explanation_to_pdf(shap_df, lime_df, combined_df, explanation_text, filename="explanation_summary.pdf"):
     """Export explanation content as a 1-pager (placeholder — actual PDF logic can be added with ReportLab or WeasyPrint)."""
-    import os
+
     pdf_path = os.path.join(os.getcwd(), filename)
     with open(pdf_path, "w") as f:
         f.write("Explanation Summary (Placeholder)\n\n")
@@ -71,7 +72,7 @@ def export_explanation_to_pdf(shap_df, lime_df, combined_df, explanation_text, f
     return pdf_path
 
 
-# ========= Utility Functions =========
+# Utility Functions
 
 def force_columns_present(df, required_columns):
     """
@@ -123,7 +124,7 @@ def force_columns_present(df, required_columns):
 
 def ensure_standard_columns(df):
     """
-    Standardize column names.
+    Standardise column names.
     """
     if df.empty:
         return df
@@ -179,7 +180,7 @@ def prepare_visualization_data(hybrid, feature_cols, min_visible_value=0.2):
     Process explanation data from the hybrid explainer.
     """
     if DEBUG:
-        st.sidebar.write("Preparing visualization data from hybrid explainer output")
+        st.sidebar.write("Preparing visualisation data from hybrid explainer output")
         if VERBOSE_DEBUG:
             st.sidebar.json(hybrid)
     shap_values = {}
@@ -233,7 +234,7 @@ def prepare_visualization_data(hybrid, feature_cols, min_visible_value=0.2):
     lime_df = lime_df.sort_values("Contribution")
     combined_df = combined_df.sort_values("Contribution", ascending=False)
     if DEBUG:
-        st.sidebar.write("Visualization data prepared successfully")
+        st.sidebar.write("Visualisation data prepared successfully")
         if VERBOSE_DEBUG:
             st.sidebar.write("SHAP DataFrame:")
             st.sidebar.dataframe(shap_df)
@@ -242,7 +243,7 @@ def prepare_visualization_data(hybrid, feature_cols, min_visible_value=0.2):
 
 def generate_comparison_section(anomalies, anomaly_idx, df, feature_cols):
     """Generate feature comparison between anomaly and normal data."""
-    st.subheader("📊 Feature Comparison: Anomaly vs. Normal Data")
+    st.subheader("Feature Comparison: Anomaly vs. Normal Data")
     try:
         if 'is_anomaly' not in df.columns:
             st.warning("Column 'is_anomaly' not found. Cannot generate comparison.")
@@ -315,7 +316,7 @@ def generate_comparison_section(anomalies, anomaly_idx, df, feature_cols):
 
 def generate_temporal_section(anomalies, anomaly_idx, df, feature_cols):
     """Generate temporal context for the anomaly."""
-    st.subheader("📈 Temporal Context: Feature Trends Leading to Anomaly")
+    st.subheader("Temporal Context: Feature Trends Leading to Anomaly")
     try:
         if 'timestamp' not in df.columns:
             st.warning("Column 'timestamp' not found. Cannot generate temporal analysis.")
@@ -345,7 +346,7 @@ def generate_temporal_section(anomalies, anomaly_idx, df, feature_cols):
                     st.warning(f"Feature '{feature}' not found in temporal data.")
                     continue
                 if not pd.api.types.is_numeric_dtype(temporal_data[feature]):
-                    st.warning(f"Feature '{feature}' is not numeric, skipping temporal visualization.")
+                    st.warning(f"Feature '{feature}' is not numeric, skipping temporal visualisation.")
                     continue
                 st.subheader(f"Trend for {feature}")
                 temporal_fig = px.line(
@@ -415,15 +416,15 @@ def reshape_for_model(input_vector, expected_timesteps):
     # If input_vector is a pandas Series, convert to NumPy array.
     vec = input_vector.values if isinstance(input_vector, pd.Series) else np.array(input_vector)
     if vec.ndim == 1:
-        seq = np.tile(vec, (expected_timesteps, 1))  # shape becomes (expected_timesteps, 5)
-        seq = np.expand_dims(seq, axis=0)  # add batch dimension: (1, expected_timesteps, 5)
+        # shape becomes (expected_timesteps, 5)
+        seq = np.tile(vec, (expected_timesteps, 1))
+        # add batch dimension: (1, expected_timesteps, 5)
+        seq = np.expand_dims(seq, axis=0)
         return seq
     return vec
 
 
-# ========= End Utility Functions =========
-
-# ========= Model and Data Loading =========
+# Model and Data Loading
 
 @st.cache_resource
 def load_model_and_scaler(model_type):
@@ -509,21 +510,20 @@ def load_log_data(path):
             st.sidebar.write(df_loaded.columns.tolist())
         return df_loaded
     except Exception as e:
-        st.error(f"❌ Error loading log data: {str(e)}")
+        st.error(f"Error loading log data: {str(e)}")
         if DEBUG:
             st.sidebar.code(traceback.format_exc())
         return pd.DataFrame()
 
 
-# ========= End Model and Data Loading =========
 
-# ========= Sidebar Settings =========
+# Sidebar Settings
 
-st.sidebar.title("⚙️ Settings")
+st.sidebar.title("Settings")
 model_type = st.sidebar.selectbox("Select Model", ["Autoencoder", "LSTM Autoencoder"])
 log_file = os.path.join(base_dir, "logs",
                         "live_anomalies_lstm.csv" if model_type == "LSTM Autoencoder" else "live_anomalies.csv")
-st.sidebar.markdown(f"📁 **Log File:** `{os.path.basename(log_file)}`")
+st.sidebar.markdown(f"**Log File:** `{os.path.basename(log_file)}`")
 threshold_percentile = st.sidebar.slider(
     "Anomaly Threshold Percentile",
     min_value=85,
@@ -554,9 +554,9 @@ if DEBUG:
         })
         sample_data.loc[sample_data["is_anomaly"], "mse"] = np.random.uniform(0.1, 0.5, sum(sample_data["is_anomaly"]))
         sample_data.to_csv(log_file, index=False)
-        st.sidebar.success(f"✅ Sample data created at {log_file}")
+        st.sidebar.success(f"Sample data created at {log_file}")
 
-# ========= Load Data and Prepare =========
+#  Load Data and Prepare
 
 df = load_log_data(log_file)
 df = ensure_standard_columns(df)
@@ -597,8 +597,8 @@ if anomalies.empty:
     anomalies = force_columns_present(anomalies, ['timestamp', 'is_anomaly', 'Open', 'High', 'Low', 'Close', 'Volume'])
 
 if df.empty:
-    st.warning("⚠️ No data available. Make sure your anomaly detection script is running.")
-    if st.button("Show Sample Visualization"):
+    st.warning("No data available. Make sure your anomaly detection script is running.")
+    if st.button("Show Sample Visualisation"):
         sample_dates = pd.date_range(start="2023-01-01", periods=100, freq="1min")
         sample_df = pd.DataFrame({
             "timestamp": sample_dates,
@@ -612,7 +612,7 @@ if df.empty:
             "mse": np.random.normal(0.01, 0.005, 100)
         })
         sample_df.loc[sample_df["is_anomaly"], "mse"] = np.random.normal(0.05, 0.01, sum(sample_df["is_anomaly"]))
-        st.subheader("📊 Sample Visualization (Demo)")
+        st.subheader("Sample Visualisation (Demo)")
         fig = px.line(sample_df, x="timestamp", y="Close", title="Sample Market Data")
         anomaly_points = sample_df[sample_df["is_anomaly"]]
         fig.add_scatter(
@@ -623,24 +623,24 @@ if df.empty:
             name="Sample Anomalies"
         )
         st.plotly_chart(fig, use_container_width=True)
-        st.info("👆 This is a sample visualization. Connect your real-time data source to see actual anomalies.")
+        st.info("This is a sample visualisation. Connect your real-time data source to see actual anomalies.")
     st.stop()
 
-# ========= Dashboard =========
+# Dashboard
 
-st.title("📈 Real-Time Financial Anomaly Detection")
+st.title("Real-Time Financial Anomaly Detection")
 st.markdown(f"Model in use: **{model_type}**")
 col1, col2, col3 = st.columns(3)
 with col1:
-    st.metric("🛑 Total Anomalies", anomalies.shape[0])
+    st.metric("Total Anomalies", anomalies.shape[0])
 with col2:
-    st.metric("⏱️ Last Update", df["timestamp"].max().strftime('%Y-%m-%d %H:%M:%S') if not df.empty else "N/A")
+    st.metric("Last Update", df["timestamp"].max().strftime('%Y-%m-%d %H:%M:%S') if not df.empty else "N/A")
 with col3:
     if "mse" in df.columns:
         avg_mse = df["mse"].mean()
-        st.metric("📊 Average Reconstruction Error", f"{avg_mse:.6f}")
+        st.metric("Average Reconstruction Error", f"{avg_mse:.6f}")
 
-st.subheader("📊 Close Price with Anomalies")
+st.subheader("Close Price with Anomalies")
 try:
     if "symbol" in df.columns and df["symbol"].nunique() > 1:
         fig = px.line(df, x="timestamp", y="Close", color="symbol", title="Market Close Prices")
@@ -660,7 +660,7 @@ except Exception as e:
     if DEBUG:
         st.code(traceback.format_exc())
 
-st.subheader("📉 Reconstruction Error (MSE) Distribution")
+st.subheader("Reconstruction Error (MSE) Distribution")
 try:
     if "mse" in df.columns:
         fig2 = px.histogram(
@@ -687,7 +687,7 @@ except Exception as e:
     if DEBUG:
         st.code(traceback.format_exc())
 
-tab1, tab2, tab3, tab4 = st.tabs(["All Recent Data", "Anomalies Only", "🔎 Explain Anomaly", "📆 Temporal SHAP Heatmap"])
+tab1, tab2, tab3, tab4 = st.tabs(["All Recent Data", "Anomalies Only", "Explain Anomaly", "Temporal SHAP Heatmap"])
 with tab1:
     st.dataframe(df.sort_values(by="timestamp", ascending=False).head(10), use_container_width=True)
 with tab2:
@@ -697,7 +697,7 @@ with tab2:
         st.info("No anomalies detected.")
 with tab3:
     if not anomalies.empty and 'generate_shap_lime_hybrid' in globals():
-        st.header("🔍 Anomaly Explainability")
+        st.header("Anomaly Explainability")
         anomaly_idx = st.selectbox(
             "Select anomaly to explain:",
             options=anomalies.index.tolist(),
@@ -705,7 +705,7 @@ with tab3:
                 x: f"{anomalies.loc[x, 'timestamp']} | {anomalies.loc[x, 'symbol'] if 'symbol' in anomalies.columns else 'Unknown'}"
         )
         if st.button("Generate Explanation"):
-            with st.spinner("Analyzing anomaly patterns..."):
+            with st.spinner("Analysing anomaly patterns..."):
                 try:
                     # Get the feature data for the selected anomaly as a 2D array (shape: (1, 5))
                     # Extract the feature vector from the anomaly (as a 2D array)
@@ -765,7 +765,7 @@ with tab3:
                         lime_fig.add_vline(x=0, line_width=1, line_dash="dash", line_color="gray")
                         st.plotly_chart(lime_fig, use_container_width=True, key="lime_chart")
 
-                    st.subheader("🧠 Combined Explanation (SHAP-LIME)")
+                    st.subheader("Combined Explanation (SHAP-LIME)")
                     combined_fig = px.bar(
                         combined_df,
                         x="Contribution",
@@ -784,7 +784,7 @@ with tab3:
                         st.metric("Anomaly Score", display_score)
 
                         risk_level = classify_anomaly_score(raw_score)
-                        st.metric("🛡️ Risk Tier", risk_level)
+                        st.metric("Risk Tier", risk_level)
 
                         summary_text = highlight_top_contributor(combined_df)
                         st.success(summary_text)
@@ -792,7 +792,7 @@ with tab3:
 
 
                 except Exception as e:
-                    st.error(f"❌ Error generating explanation: {str(e)}")
+                    st.error(f"Error generating explanation: {str(e)}")
                     if DEBUG:
                         st.code(traceback.format_exc())
     else:
@@ -802,7 +802,7 @@ with tab3:
             st.info("No anomalies available to explain.")
 
     with tab4:
-        st.header("📆 Temporal SHAP Heatmap")
+        st.header("Temporal SHAP Heatmap")
 
         if model_type == "LSTM Autoencoder" and not anomalies.empty:
             try:
@@ -825,9 +825,9 @@ with tab3:
         else:
             st.info("Temporal SHAP heatmap is only available for the LSTM Autoencoder and when anomalies exist.")
 
-st.success("✅ Dashboard Loaded")
+st.success("Dashboard Loaded")
 
-# ========= Sidebar Debug Info =========
+# Sidebar Debug Info
 
 st.sidebar.write(f"Shape: {df.shape}")
 st.sidebar.write(f"Columns: {df.columns.tolist()}")

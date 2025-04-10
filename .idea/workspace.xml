@@ -4,22 +4,69 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="updated comments">
-      <change afterPath="$PROJECT_DIR$/scripts/compare_models.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/generate_model_scores_detailed.py" afterDir="false" />
+    <list default="true" id="0520fdca-bd21-4732-8f12-3ab95df88ae3" name="Changes" comment="created a compare_models.py for t-tests and Wilcoxon tests">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/processed_data.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed_data.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/processed_data_with_features.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed_data_with_features.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/raw_data.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/raw_data.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/sample_with_anomalies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/sample_with_anomalies.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/architecture.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/architecture.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/evaluation_metrics.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/evaluation_metrics.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/regulatory_compliance.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/regulatory_compliance.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/user_guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/user_guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/explanations/AAPL_2025-04-07 15-07-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/AAPL_2025-04-07 15-07-00+00-00.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/explanations/AAPL_2025-04-07 15-16-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/AAPL_2025-04-07 15-16-00+00-00.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/explanations/AAPL_2025-04-07 15-18-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/AAPL_2025-04-07 15-18-00+00-00.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/explanations/AMZN_2025-04-07 15-15-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/AMZN_2025-04-07 15-15-00+00-00.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/explanations/MSFT_2025-04-07 15-14-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/MSFT_2025-04-07 15-14-00+00-00.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/explanations/MSFT_2025-04-07 15-15-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/MSFT_2025-04-07 15-15-00+00-00.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-32-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-32-00+00-00.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-34-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-34-00+00-00.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-37-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-37-00+00-00.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-38-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-38-00+00-00.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-39-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 14-39-00+00-00.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-05-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-05-00+00-00.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-06-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-06-00+00-00.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-08-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-08-00+00-00.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-10-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-10-00+00-00.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-13-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-13-00+00-00.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-14-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-14-00+00-00.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-15-00+00-00.json" beforeDir="false" afterPath="$PROJECT_DIR$/logs/explanations/SPY_2025-04-07 15-15-00+00-00.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logs/live_anomalies.csv" beforeDir="false" afterPath="$PROJECT_DIR$/logs/live_anomalies.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/anomaly_detection.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/anomaly_detection.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/ensemble_detector.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/ensemble_detector.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/explainability.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/explainability.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/explainability_lime.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/explainability_lime.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/hybrid_explainer.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/hybrid_explainer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/lstm_autoencoder.h5" beforeDir="false" afterPath="$PROJECT_DIR$/models/lstm_autoencoder.h5" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/scaler.pkl" beforeDir="false" afterPath="$PROJECT_DIR$/models/scaler.pkl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/scaler_lstm.pkl" beforeDir="false" afterPath="$PROJECT_DIR$/models/scaler_lstm.pkl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/temporal_features.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/temporal_features.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/train_lstm.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/train_lstm.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/anomaly_detection_experiment.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/anomaly_detection_experiment.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/explainability_experiment.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/explainability_experiment.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/performance_analysis.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/performance_analysis.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/benchmark.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/benchmark_latency.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/benchmark_latency.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/compare_models.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/compare_models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/evaluate_models.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/evaluate_models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/generate_model_scores_detailed.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/generate_model_scores_detailed.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/inject_synthetic_anomalies.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/inject_synthetic_anomalies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/stream_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/stream_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_evaluate_explanations.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_evaluate_explanations.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_explainability.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_explainability.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_explanation_hybrid.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_explanation_hybrid.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_integration.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_integration.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_models.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_streaming_scripts.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_streaming_scripts.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_with_synthetic_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_with_synthetic_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/data_preprocessing.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/data_preprocessing.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/evaluation.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/evaluation.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/performance_monitor.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/performance_monitor.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visualization/anomaly_viz.py" beforeDir="false" afterPath="$PROJECT_DIR$/visualization/anomaly_viz.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visualization/dashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/visualization/dashboard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visualization/explanation_viz.py" beforeDir="false" afterPath="$PROJECT_DIR$/visualization/explanation_viz.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visualization/live_dashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/visualization/live_dashboard.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,6 +101,18 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Makefile Target.Makefile.executor": "Run",
+    "Makefile Target.activate.executor": "Run",
+    "Makefile Target.dashboard.executor": "Run",
+    "Makefile Target.dummy_logs.executor": "Run",
+    "Makefile Target.explain.executor": "Run",
+    "Makefile Target.install.executor": "Run",
+    "Makefile Target.run-dashboard.executor": "Run",
+    "Makefile Target.run-stream.executor": "Run",
+    "Makefile Target.setup.executor": "Run",
+    "Makefile Target.stream.executor": "Run",
+    "Makefile Target.test-synthetic.executor": "Run",
+    "Makefile Target.test.executor": "Run",
     "Python tests.Python tests in test_api_endpoints.py.executor": "Run",
     "Python tests.Python tests in test_evaluate_explanations.py.executor": "Run",
     "Python tests.Python tests in test_explainability.py.executor": "Run",
@@ -112,33 +171,44 @@
       <recent name="$PROJECT_DIR$/data" />
     </key>
   </component>
-  <component name="RunManager">
-    <configuration name="api" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="fyp" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/api.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
+  <component name="RunManager" selected="Makefile Target.test">
+    <configuration name="dashboard" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="dashboard" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="dummy_logs" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="dummy_logs" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="explain" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="explain" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="stream" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="stream" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="test" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="test" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.api" />
+        <item itemvalue="Makefile Target.test" />
+        <item itemvalue="Makefile Target.dummy_logs" />
+        <item itemvalue="Makefile Target.explain" />
+        <item itemvalue="Makefile Target.dashboard" />
+        <item itemvalue="Makefile Target.stream" />
       </list>
     </recent_temporary>
   </component>
@@ -158,7 +228,7 @@
       <option name="presentableId" value="Default" />
       <updated>1741963266022</updated>
       <workItem from="1741963268823" duration="8954000" />
-      <workItem from="1742080055402" duration="88727000" />
+      <workItem from="1742080055402" duration="100795000" />
     </task>
     <task id="LOCAL-00001" summary="new">
       <option name="closed" value="true" />
@@ -280,7 +350,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744039839108</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="created a compare_models.py for t-tests and Wilcoxon tests">
+      <option name="closed" value="true" />
+      <created>1744041614889</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1744041614889</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -307,7 +385,8 @@
     <MESSAGE value="added docstrings" />
     <MESSAGE value="updated docs and readme" />
     <MESSAGE value="updated comments" />
-    <option name="LAST_COMMIT_MESSAGE" value="updated comments" />
+    <MESSAGE value="created a compare_models.py for t-tests and Wilcoxon tests" />
+    <option name="LAST_COMMIT_MESSAGE" value="created a compare_models.py for t-tests and Wilcoxon tests" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -316,16 +395,6 @@
           <url>file://$PROJECT_DIR$/utils/performance_monitor.py</url>
           <option name="timeStamp" value="1" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/visualization/live_dashboard.py</url>
-          <line>687</line>
-          <option name="timeStamp" value="3" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/models/hybrid_explainer.py</url>
-          <line>79</line>
-          <option name="timeStamp" value="4" />
-        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
@@ -333,21 +402,21 @@
     <SUITE FILE_PATH="coverage/fyp$dashboard.coverage" NAME="dashboard Coverage Results" MODIFIED="1742851867118" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
     <SUITE FILE_PATH="coverage/fyp$hybrid_explainer.coverage" NAME="hybrid_explainer Coverage Results" MODIFIED="1744039809224" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$benchmark_latency.coverage" NAME="benchmark_latency Coverage Results" MODIFIED="1742910949666" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/fyp$compare_models.coverage" NAME="compare_models Coverage Results" MODIFIED="1744041375241" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/fyp$compare_models.coverage" NAME="compare_models Coverage Results" MODIFIED="1744310680946" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/fyp$stream_data.coverage" NAME="stream_data Coverage Results" MODIFIED="1743958456005" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
     <SUITE FILE_PATH="coverage/fyp$performance_monitor.coverage" NAME="performance_monitor Coverage Results" MODIFIED="1742223037653" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
     <SUITE FILE_PATH="coverage/fyp$train_lstm.coverage" NAME="train_lstm Coverage Results" MODIFIED="1742848686598" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$generate_model_scores_detailed.coverage" NAME="generate_model_scores_detailed Coverage Results" MODIFIED="1744040087819" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/fyp$live_dashboard.coverage" NAME="live_dashboard Coverage Results" MODIFIED="1743777285465" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
-    <SUITE FILE_PATH="coverage/fyp$evaluate_models.coverage" NAME="evaluate_models Coverage Results" MODIFIED="1743950688013" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
-    <SUITE FILE_PATH="coverage/fyp$.coverage" NAME=" Coverage Results" MODIFIED="1743950914468" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tests" />
+    <SUITE FILE_PATH="coverage/fyp$live_dashboard.coverage" NAME="live_dashboard Coverage Results" MODIFIED="1744311866529" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
+    <SUITE FILE_PATH="coverage/fyp$evaluate_models.coverage" NAME="evaluate_models Coverage Results" MODIFIED="1744041446554" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />
+    <SUITE FILE_PATH="coverage/fyp$.coverage" NAME=" Coverage Results" MODIFIED="1744311418080" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tests" />
     <SUITE FILE_PATH="coverage/fyp$evaluation.coverage" NAME="evaluation Coverage Results" MODIFIED="1742219572226" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
-    <SUITE FILE_PATH="coverage/fyp$anomaly_detection.coverage" NAME="anomaly_detection Coverage Results" MODIFIED="1742754453842" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
+    <SUITE FILE_PATH="coverage/fyp$anomaly_detection.coverage" NAME="anomaly_detection Coverage Results" MODIFIED="1744309592506" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$temp.coverage" NAME="temp Coverage Results" MODIFIED="1742909494498" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
     <SUITE FILE_PATH="coverage/fyp$data_preprocessing.coverage" NAME="data_preprocessing Coverage Results" MODIFIED="1742219563731" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
-    <SUITE FILE_PATH="coverage/fyp$main.coverage" NAME="main Coverage Results" MODIFIED="1742079889672" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/fyp$main.coverage" NAME="main Coverage Results" MODIFIED="1744312013294" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/fyp$_streamlit_app_runner.coverage" NAME=".streamlit_app_runner Coverage Results" MODIFIED="1743693900080" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/fyp$ensemble_detector.coverage" NAME="ensemble_detector Coverage Results" MODIFIED="1743784223614" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
+    <SUITE FILE_PATH="coverage/fyp$ensemble_detector.coverage" NAME="ensemble_detector Coverage Results" MODIFIED="1744310381952" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models" />
     <SUITE FILE_PATH="coverage/fyp$explanation_viz.coverage" NAME="explanation_viz Coverage Results" MODIFIED="1742756778751" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
     <SUITE FILE_PATH="coverage/fyp$anomaly_viz.coverage" NAME="anomaly_viz Coverage Results" MODIFIED="1742756135972" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/visualization" />
     <SUITE FILE_PATH="coverage/fyp$benchmark.coverage" NAME="benchmark Coverage Results" MODIFIED="1742219341340" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts" />

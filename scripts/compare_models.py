@@ -7,19 +7,19 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# === Load scores ===
+# Load scores
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 df = pd.read_csv(os.path.join(BASE_DIR, "data", "model_scores.csv"))
 
-# === Reshape for stats ===
+# Reshape for stats
 df_melted = df.melt(id_vars="Model", var_name="Metric", value_name="Score")
 
-# === Group by model ===
+# Group by model
 dense = df[df["Model"] == "Dense"]
 lstm = df[df["Model"] == "LSTM"]
 ens = df[df["Model"] == "Ensemble"]
 
-# === Run paired tests only if ≥2 rows ===
+# Run paired tests only if ≥2 rows
 comparisons = {
     "Dense vs LSTM": (dense, lstm),
     "Dense vs Ensemble": (dense, ens),
@@ -27,11 +27,11 @@ comparisons = {
 }
 
 for name, (df1, df2) in comparisons.items():
-    print(f"\n📊 Comparing {name}")
+    print(f"\n Comparing {name}")
     results = {}
 
     if len(df1) < 2 or len(df2) < 2:
-        print("⚠️ Skipped — not enough samples (need ≥2 rows per model)")
+        print("Skipped — not enough samples (need ≥2 rows per model)")
         continue
 
     for metric in ["Precision", "Recall", "F1"]:
@@ -41,7 +41,7 @@ for name, (df1, df2) in comparisons.items():
             results[metric] = {"t-test p": round(p_t, 4), "wilcoxon p": round(p_w, 4)}
         except Exception as e:
             results[metric] = {"t-test p": "ERR", "wilcoxon p": "ERR"}
-            print(f"⚠️ {metric} test error: {e}")
+            print(f" {metric} test error: {e}")
 
     results_df = pd.DataFrame(results).T
     print(results_df)

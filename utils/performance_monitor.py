@@ -3,8 +3,10 @@ import logging
 import os
 
 # Find the project root directory relative to this file
-current_dir = os.path.dirname(os.path.abspath(__file__))  # utils directory
-project_root = os.path.dirname(current_dir)  # go up one level to project root
+# utils directory
+current_dir = os.path.dirname(os.path.abspath(__file__))
+# go up one level to project root incase it's not running from there
+project_root = os.path.dirname(current_dir)
 
 # Create logs directory in project root
 log_dir = os.path.join(project_root, "logs")
@@ -35,9 +37,9 @@ def time_function(func):
 def sample_task():
     """Example function to track performance."""
     time.sleep(1)
-    print("✅ Sample task completed!")
+    print("Sample task completed!")
 
 
 if __name__ == "__main__":
     sample_task()
-    print(f"✅ Performance monitoring enabled. Check {log_file}")
+    print(f"Performance monitoring enabled. Check {log_file}")

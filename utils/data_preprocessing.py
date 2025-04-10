@@ -21,7 +21,7 @@ def fetch_stock_data(ticker="AAPL", period="7d", interval="1m"):
     try:
         #  Adjust period if using '1m' interval to avoid Yahoo restriction
         if interval == "1m" and period not in ["1d", "2d", "3d", "7d"]:
-            print("⚠️ Yahoo Finance restricts 1-minute data to a maximum of 7 days. Adjusting period to '7d'.")
+            print("Yahoo Finance restricts 1-minute data to a maximum of 7 days. Adjusting period to '7d'.")
             period = "7d"
 
         stock = yf.Ticker(ticker)
@@ -29,7 +29,7 @@ def fetch_stock_data(ticker="AAPL", period="7d", interval="1m"):
 
         #  Ensure timestamp exists
         if df.empty:
-            raise ValueError("❌ No data fetched from Yahoo Finance. Check the stock symbol or API.")
+            raise ValueError(" No data fetched from Yahoo Finance. Check the stock symbol or API.")
 
         df.reset_index(inplace=True)
         df.rename(columns={"Datetime": "timestamp"}, inplace=True)
@@ -38,10 +38,10 @@ def fetch_stock_data(ticker="AAPL", period="7d", interval="1m"):
         #  Drop any rows with missing timestamps
         df.dropna(subset=["timestamp"], inplace=True)
 
-        print(f"✅ Fetched {len(df)} data points for {ticker}.")
+        print(f"Fetched {len(df)} data points for {ticker}.")
         return df
     except Exception as e:
-        print(f"❌ Error fetching data: {e}")
+        print(f"Error fetching data: {e}")
         return None
 
 
@@ -53,7 +53,7 @@ def preprocess_data(df):
     :return: Processed DataFrame
     """
     if df is None or df.empty:
-        raise ValueError("❌ Error: Received an empty or invalid DataFrame.")
+        raise ValueError("Error: Received an empty or invalid DataFrame.")
 
     # Select only necessary columns
     selected_columns = ["timestamp", "Open", "High", "Low", "Close", "Volume"]
@@ -62,14 +62,14 @@ def preprocess_data(df):
     # Handle missing values
     df.ffill(inplace=True)
 
-    # Normalize price columns using Min-Max Scaling
+    # Normalise price columns using Min-Max Scaling
     price_columns = ["Open", "High", "Low", "Close"]
     df[price_columns] = (df[price_columns] - df[price_columns].min()) / (df[price_columns].max() - df[price_columns].min())
 
     # Log-transform the Volume column to reduce skewness
     df["Volume"] = np.log1p(df["Volume"])
 
-    print(f"✅ Processed data with {len(df)} records.")
+    print(f"Processed data with {len(df)} records.")
     return df
 
 
@@ -81,7 +81,7 @@ def save_processed_data(df, filename="../data/processed_data.csv"):
     :param filename: Path to save the processed data
     """
     df.to_csv(filename, index=False)
-    print(f"✅ Processed data saved to {filename}")
+    print(f"Processed data saved to {filename}")
 
 
 if __name__ == "__main__":
@@ -92,25 +92,25 @@ if __name__ == "__main__":
     #  Fetch & Save Raw Stock Data
     df = fetch_stock_data()
     if df is None:
-        raise RuntimeError("❌ Failed to fetch stock data. Exiting script.")
+        raise RuntimeError("Failed to fetch stock data. Exiting script.")
 
     raw_data_path = os.path.join(data_dir, "raw_data.csv")
     df.to_csv(raw_data_path, index=False)
-    print(f"✅ Raw data saved to {raw_data_path}")
+    print(f"Raw data saved to {raw_data_path}")
 
     #  Process Data & Save
     df = preprocess_data(df)
     processed_data_path = os.path.join(data_dir, "processed_data.csv")
     df.to_csv(processed_data_path, index=False)
-    print(f"✅ Processed data saved to {processed_data_path}")
+    print(f"Processed data saved to {processed_data_path}")
 
     # Apply Temporal Features
     df = add_temporal_features(df)
     processed_features_path = os.path.join(data_dir, "processed_data_with_features.csv")
     df.to_csv(processed_features_path, index=False)
-    print(f"✅ Processed data with features saved to {processed_features_path}")
+    print(f"Processed data with features saved to {processed_features_path}")
 
-    # Standardize Data (Only Model Features)
+    # Standardise Data (Only Model Features)
     original_feature_cols = ["Open", "High", "Low", "Close", "Volume"]
     df_filtered = df[original_feature_cols]
 
@@ -120,4 +120,4 @@ if __name__ == "__main__":
     # Save Scaler
     scaler_path = os.path.join(base_dir, "models", "scaler.pkl")
     joblib.dump(scaler, scaler_path)
-    print(f"✅ Updated scaler.pkl saved at {scaler_path}")
+    print(f"Updated scaler.pkl saved at {scaler_path}")

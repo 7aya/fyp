@@ -8,7 +8,7 @@ app = FastAPI()
 
 @app.get("/")
 def root():
-    return {"message": "🚀 Financial Anomaly Detection API is live!"}
+    return {"message": "Financial Anomaly Detection API is live!"}
 
 
 def load_anomalies():

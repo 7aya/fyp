@@ -13,8 +13,8 @@ class TestAnomalyDetection(unittest.TestCase):
 
         #  Correct function call with model & data
         anomalies, mse = detect_anomalies(autoencoder, test_data, threshold=0.01)
-
-        self.assertEqual(len(anomalies), 100)  # Ensure correct output shape
+        # Ensure correct output shape
+        self.assertEqual(len(anomalies), 100)
 
 
 if __name__ == "__main__":

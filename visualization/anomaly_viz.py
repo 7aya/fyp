@@ -12,7 +12,7 @@ import matplotlib.dates as mdates
 
 def load_model_and_data():
     """
-    Load the trained Autoencoder model, scaler, and dataset for visualization.
+    Load the trained Autoencoder model, scaler, and dataset for visualisation.
     """
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     model_path = os.path.join(base_dir, "models", "autoencoder.h5")
@@ -20,7 +20,7 @@ def load_model_and_data():
     data_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")
 
     if not os.path.exists(model_path):
-        raise FileNotFoundError(f"❌ Error: {model_path} not found. Run `models/anomaly_detection.py` first.")
+        raise FileNotFoundError(f"Error: {model_path} not found. Run `models/anomaly_detection.py` first.")
 
     autoencoder = tf.keras.models.load_model(model_path)
     scaler = joblib.load(scaler_path)
@@ -31,7 +31,8 @@ def load_model_and_data():
     original_data = df.copy()
 
     #  Use only the features the model was trained on
-    features_used = scaler.feature_names_in_  # Automatically gets ["Open", "High", "Low", "Close", "Volume"]
+    # Automatically gets ["Open", "High", "Low", "Close", "Volume"]
+    features_used = scaler.feature_names_in_
     df_filtered = df[list(features_used)]
     data_scaled = scaler.transform(df_filtered)
 
@@ -46,7 +47,8 @@ def detect_anomalies(autoencoder, data_scaled, threshold=None):
     mse = np.mean(np.power(data_scaled - reconstructions, 2), axis=1)
 
     if threshold is None:
-        threshold = np.percentile(mse, 95)  # Dynamically set threshold
+        # Dynamically set threshold
+        threshold = np.percentile(mse, 95)
 
     anomalies = mse > threshold
     return anomalies, mse, threshold
@@ -56,7 +58,7 @@ def plot_anomalies(original_data, anomalies):
     """
     Plot stock price data with detected anomalies.
     """
-    print("🔍 Plotting stock prices with anomalies...")
+    print("Plotting stock prices with anomalies...")
 
     timestamps = original_data['timestamp']
     close_prices = original_data['Close']
@@ -66,7 +68,7 @@ def plot_anomalies(original_data, anomalies):
     plt.plot(timestamps, close_prices, label="Close Price", color="blue", alpha=0.7)
     plt.scatter(timestamps[anomalies], anomaly_points, color="red", marker="o", label="Anomaly", s=50)
 
-    plt.title("📈 Stock Price with Detected Anomalies")
+    plt.title("Stock Price with Detected Anomalies")
     plt.xlabel("Timestamp")
     plt.ylabel("Close Price")
     plt.legend()
@@ -84,7 +86,7 @@ def plot_reconstruction_error(timestamps, mse, threshold):
     """
     Plot reconstruction error over time with anomaly threshold.
     """
-    print("🔍 Plotting reconstruction error...")
+    print("Plotting reconstruction error...")
 
     plt.figure(figsize=(12, 4))
     plt.plot(timestamps, mse, label="Reconstruction Error", color="orange")
@@ -106,8 +108,8 @@ if __name__ == "__main__":
 
     anomalies, mse, threshold = detect_anomalies(autoencoder, data_scaled)
 
-    # Visualizations
+    # Visualisations
     plot_anomalies(original_data, anomalies)
     plot_reconstruction_error(original_data["timestamp"], mse, threshold)
 
-    print("✅ Anomaly visualizations completed.")
+    print("Anomaly visualizations completed.")

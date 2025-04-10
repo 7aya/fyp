@@ -3,7 +3,7 @@ hybrid_explainer.py
 
 Combines SHAP and LIME to generate hybrid explanations for individual data points.
 Supports both 2D (Dense AE) and 3D (LSTM AE) time-series models.
-Includes functions for temporal SHAP visualizations and a test harness.
+Includes functions for temporal SHAP visualisations and a test harness.
 """
 
 import shap
@@ -35,7 +35,7 @@ def create_prediction_function(model, scaler, expected_timesteps=None):
         """
     def predict_fn(x):
         try:
-            exp_shape = model.input_shape  # e.g., (None, 10, 5) or (None, 5)
+            exp_shape = model.input_shape
             if len(exp_shape) == 3:
                 ts = expected_timesteps if expected_timesteps is not None else exp_shape[1]
                 if x.ndim == 2:
@@ -271,13 +271,13 @@ def compute_temporal_shap_sequence(model, scaler, input_vector, feature_names, t
        Generates SHAP values per timestep for a repeated input (temporal heatmap).
        """
     try:
-        # Step 1: Replicate the input vector to form a sequence (10 timesteps)
+        # Replicate the input vector to form a sequence (10 timesteps)
         reshaped_seq = np.tile(input_vector.reshape(1, -1), (timesteps, 1))  # (10, 5)
 
-        # Step 2: Scale it
+        # Scale it
         scaled_seq = scaler.transform(reshaped_seq)  # (10, 5)
 
-        # Step 3: Explain each timestep individually using SHAP (2D explainer)
+        # Explain each timestep individually using SHAP (2D explainer)
         shap_vals = []
         for i in range(timesteps):
             background_data = scaled_seq.copy()
@@ -290,14 +290,14 @@ def compute_temporal_shap_sequence(model, scaler, input_vector, feature_names, t
         return np.array(shap_vals)
 
     except Exception as e:
-        logger.error(f"🔥 SHAP sequence error: {str(e)}")
+        logger.error(f" SHAP sequence error: {str(e)}")
         logger.error(traceback.format_exc())
         return np.zeros((timesteps, len(feature_names)))
 
 
 def plot_temporal_shap_heatmap(shap_values_sequence, feature_names, timestamps):
     """
-        Visualize SHAP contributions over time using a heatmap.
+        Visualise SHAP contributions over time using a heatmap.
         """
     if isinstance(shap_values_sequence, list):
         shap_values_sequence = np.array(shap_values_sequence)

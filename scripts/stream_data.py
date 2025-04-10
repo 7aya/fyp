@@ -23,33 +23,33 @@ import json
 from models.hybrid_explainer import generate_shap_lime_hybrid
 
 
-# === Configure logging ===
+# Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# === Alpaca API Credentials ===
+# Alpaca API Credentials
 ALPACA_API_KEY = os.getenv("ALPACA_API_KEY") or "PK0RACKZT99K12C01NVX"
 ALPACA_SECRET_KEY = os.getenv("ALPACA_SECRET_KEY") or "C9SebfboAEHVOl6eELVNei0qU8ia7uxxFxQMsAAk"
 
-# ===  Symbol and polling interval ===
-SYMBOLS = ["SPY", "AAPL", "MSFT", "AMZN"]  # Multiple symbols for better demo
-POLL_INTERVAL = 60  # seconds
-LOOKBACK_MINUTES = 60  # Look back further for data
+# Symbol and polling interval
+SYMBOLS = ["SPY", "AAPL", "MSFT", "AMZN"]
+POLL_INTERVAL = 60
+LOOKBACK_MINUTES = 60
 
-# === Features used for anomaly detection ===
+# Features used for anomaly detection ===
 FEATURE_COLUMNS = ["Open", "High", "Low", "Close", "Volume"]
 
-# === Setup paths ===
+# Setup paths
 base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 model_path = os.path.join(base_dir, "models", "autoencoder.h5")
 scaler_path = os.path.join(base_dir, "models", "scaler.pkl")
 log_path = os.path.join(base_dir, "logs", "live_anomalies.csv")
 
 
-# === Fallback to sample data if market is closed ===
+# Fallback to sample data if market is closed
 def get_sample_data():
     """Generate sample data when market is closed for demonstration"""
-    logger.info("📊 Generating sample data for demonstration")
+    logger.info("Generating sample data for demonstration")
     base = datetime.now(tz=tz.gettz("America/New_York"))
 
     sample = pd.DataFrame({
@@ -64,12 +64,13 @@ def get_sample_data():
     return sample
 
 
-# ===  Check if market is open ===
+# Check if market is open
 def is_market_open():
     """Check if the US market is currently open"""
     now = datetime.now(tz=tz.gettz("America/New_York"))
     # Market hours: 9:30 AM - 4:00 PM Eastern, Monday-Friday
-    if now.weekday() >= 5:  # Saturday or Sunday
+    # Saturday or Sunday
+    if now.weekday() >= 5:
         return False
     market_open = now.replace(hour=9, minute=30, second=0, microsecond=0)
     market_close = now.replace(hour=16, minute=0, second=0, microsecond=0)
@@ -77,17 +78,17 @@ def is_market_open():
 
 
 try:
-    # ===  Load trained model and scaler ===
-    logger.info("🧠 Loading model and scaler")
+    # Load trained model and scaler
+    logger.info("Loading model and scaler")
     model = tf.keras.models.load_model(model_path)
     scaler = joblib.load(scaler_path)
 
-    # ===  Alpaca Client (IEX feed for free-tier accounts) ===
+    # Alpaca Client (IEX feed for free-tier accounts)
     client = StockHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY)
-    logger.info("🔑 Alpaca client initialized")
+    logger.info("Alpaca client initialized")
 
 except Exception as e:
-    logger.error(f"❌ Startup error: {e}")
+    logger.error(f"Startup error: {e}")
     raise
 
 
@@ -97,7 +98,7 @@ def fetch_latest_bars():
     Returns data even if market is closed (for demonstration purposes).
     """
     if not is_market_open():
-        logger.info("📈 Market is currently closed, using sample data")
+        logger.info("Market is currently closed, using sample data")
         return get_sample_data()
 
     now = datetime.now(tz=tz.gettz("America/New_York"))
@@ -109,16 +110,16 @@ def fetch_latest_bars():
             timeframe=TimeFrame.Minute,
             start=start,
             end=now,
-            feed="iex"  #  IEX feed (allowed in free tier)
+            feed="iex"
         )
 
         bars_df = client.get_stock_bars(request).df
 
         if bars_df.empty:
-            logger.warning("⚠️ No data received from Alpaca")
+            logger.warning("No data received from Alpaca")
             return get_sample_data()
 
-        logger.info(f"✅ Fetched {len(bars_df)} bars for {', '.join(SYMBOLS)}")
+        logger.info(f"Fetched {len(bars_df)} bars for {', '.join(SYMBOLS)}")
 
         # Process and prepare the dataframe
         bars_df.reset_index(inplace=True)
@@ -135,12 +136,12 @@ def fetch_latest_bars():
         return bars_df
 
     except Exception as e:
-        logger.error(f"❌ Error fetching data: {e}")
+        logger.error(f"Error fetching data: {e}")
         # Fall back to sample data on error
         return get_sample_data()
 
 
-# === Load LSTM model and scaler globally ===
+# Load LSTM model and scaler globally
 lstm_model_path = os.path.join(base_dir, "models", "lstm_autoencoder.h5")
 lstm_scaler_path = os.path.join(base_dir, "models", "scaler_lstm.pkl")
 model_lstm = tf.keras.models.load_model(lstm_model_path, compile=False)
@@ -176,7 +177,7 @@ def detect_anomaly(data_df):
         return is_anomaly, mse, risk_scores
 
     except Exception as e:
-        logger.error(f"❌ Ensemble anomaly detection error: {e}")
+        logger.error(f"Ensemble anomaly detection error: {e}")
         return (
             np.zeros(len(data_df), dtype=bool),
             np.zeros(len(data_df)),
@@ -213,12 +214,9 @@ def compute_ensemble_anomaly_score(input_data, scaler_dense, model_dense, scaler
     """
     Compute an ensemble anomaly score by combining Dense and LSTM Autoencoder outputs.
     """
-    # ---- Preprocess for Dense ----
-    # Scale input data and compute MSE from dense autoencoder
     scaled_dense = scaler_dense.transform(input_data)
     mse_dense = np.mean(np.square(model_dense.predict(scaled_dense, verbose=0) - scaled_dense), axis=1)
 
-    # ---- Preprocess for LSTM ----
     # Expand input to 3D sequences and scale for LSTM model input
     # Reshape to 3D: (batch, timesteps, features)
     batch_size, n_features = input_data.shape
@@ -228,7 +226,7 @@ def compute_ensemble_anomaly_score(input_data, scaler_dense, model_dense, scaler
     scaled_lstm = scaled_lstm_flat.reshape(batch_size, timesteps, n_features)
     mse_lstm = np.mean(np.square(model_lstm.predict(scaled_lstm, verbose=0) - scaled_lstm), axis=(1, 2))
 
-    # ---- Combine Anomaly Scores ----
+    # Combine Anomaly Scores
     # Use equal-weighted average of Dense and LSTM MSEs
     # Weighted average (can tune weights later)
     ensemble_score = 0.5 * mse_dense + 0.5 * mse_lstm
@@ -289,11 +287,10 @@ def save_explanation_report(symbol, timestamp, input_vector, shap_lime_dict, mse
 def detect_model_drift(mse_series, window_size=100, drift_threshold=1.5):
     """
     Detects drift in anomaly scores by comparing the current mean to historical mean.
-
     Returns True if drift is detected.
     """
     if len(mse_series) < window_size * 2:
-        return False  # Not enough data
+        return False
 
     historical = mse_series[-2 * window_size:-window_size]
     recent = mse_series[-window_size:]
@@ -305,7 +302,7 @@ def detect_model_drift(mse_series, window_size=100, drift_threshold=1.5):
         return False
 
     drift_ratio = mean_recent / mean_historical
-    logger.info(f"📈 Drift check: recent/historical MSE = {drift_ratio:.2f}")
+    logger.info(f"Drift check: recent/historical MSE = {drift_ratio:.2f}")
 
     return drift_ratio > drift_threshold
 
@@ -362,13 +359,13 @@ def save_explanation_report(symbol, timestamp, input_vector, shap_lime_dict, mse
         json.dump(explanation, f, indent=4)
 
 
-# Periodically polls market data and processes each batch for anomalies
+
 def main():
     """
         Main loop that streams market data, detects anomalies using ensemble models,
         generates SHAP-LIME explanations, logs anomalies, and monitors for model drift.
         """
-    logger.info("🚀 Alpaca Streaming Started")
+    logger.info("Alpaca Streaming Started")
     total_processed = 0
     total_anomalies = 0
     total_latency = 0
@@ -403,7 +400,7 @@ def main():
                     avg_latency = total_latency / total_processed
                     anomaly_rate = total_anomalies / total_processed * 100
                     logger.info(
-                        f"📊 Avg Latency: {avg_latency:.4f}s | Anomaly Rate: {anomaly_rate:.2f}% | Throughput: {total_processed} bars")
+                        f" Avg Latency: {avg_latency:.4f}s | Anomaly Rate: {anomaly_rate:.2f}% | Throughput: {total_processed} bars")
 
                 # Export SHAP-LIME explanation to /logs/explanations for regulatory traceability
                 df.to_csv(log_path, mode="a", index=False, header=False)
@@ -413,7 +410,7 @@ def main():
                 if not anomalies.empty:
                     for _, row in anomalies.iterrows():
                         logger.info(
-                            f"⚠️ ANOMALY DETECTED: {row['symbol']} at {row['timestamp']} | MSE: {row['mse']:.6f}")
+                            f"ANOMALY DETECTED: {row['symbol']} at {row['timestamp']} | MSE: {row['mse']:.6f}")
 
                         # Generate explanation
                         input_vector = row[FEATURE_COLUMNS]
@@ -437,16 +434,16 @@ def main():
 
                         # Check for model drift by comparing rolling MSE trends
                         if detect_model_drift(pd.Series(mse)):
-                            logger.warning("⚠️ Model drift detected! Consider retraining.")
+                            logger.warning("Model drift detected! Consider retraining.")
 
 
                 else:
-                    logger.info(f"✅ Processed {len(df)} bars. No anomalies detected.")
+                    logger.info(f"Processed {len(df)} bars. No anomalies detected.")
             else:
-                logger.info("⏳ No data available, waiting...")
+                logger.info("No data available, waiting...")
 
         except Exception as e:
-            logger.error(f"❌ Runtime error: {e}")
+            logger.error(f"Runtime error: {e}")
 
         time.sleep(POLL_INTERVAL)
 

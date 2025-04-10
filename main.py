@@ -1,20 +1,14 @@
 import os
 import subprocess
 
-print("🚀 Starting Financial Anomaly Detection System...")
+print(" Starting Financial Anomaly Detection Pipeline")
 
-#  Run data preprocessing
-print("📊 Preprocessing data...")
-subprocess.run(["python", "utils/data_preprocessing.py"])
+try:
+    print(" Starting real-time streaming...")
+    subprocess.run(["python", "scripts/stream_data.py"], check=True)
 
-#  Run anomaly detection
-print("🔍 Running anomaly detection...")
-subprocess.run(["python", "models/anomaly_detection.py"])
+    print(" Starting Streamlit dashboard...")
+    subprocess.run(["streamlit", "run", "visualization/live_dashboard.py"], check=True)
 
-#  Run SHAP explainability (if fixed)
-print("🧠 Running SHAP explainability...")
-subprocess.run(["python", "models/explainability.py"])
-
-#  Start API
-print("🌍 Starting API...")
-subprocess.run(["python", "api.py"])
+except subprocess.CalledProcessError as e:
+    print(f" Failed to run step: {e}")

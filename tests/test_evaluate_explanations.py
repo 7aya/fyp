@@ -46,8 +46,8 @@ df_metrics = pd.DataFrame(metrics)
 df_metrics.to_csv(os.path.join(BASE_DIR, "data", "explanation_metrics.csv"), index=False)
 print(df_metrics)
 
-#  Export the explanation evaluation metrics to CSV
+# Export the explanation evaluation metrics to CSV
 output_path = os.path.join(BASE_DIR, "data", "explanation_metrics.csv")
 df_metrics.to_csv(output_path, index=False)
-print(f"✅ Explanation metrics exported to {output_path}")
+print(f"Explanation metrics exported to {output_path}")
 

@@ -17,7 +17,9 @@ def evaluate_anomalies(y_true, y_pred):
 if __name__ == "__main__":
     import numpy as np
     # Simulated example (1 = anomaly, 0 = normal)
-    y_true = np.random.choice([0, 1], size=100)  # Actual anomalies
-    y_pred = np.random.choice([0, 1], size=100)  # Model predictions
+    # Actual anomalies
+    y_true = np.random.choice([0, 1], size=100)
+    # Model predictions
+    y_pred = np.random.choice([0, 1], size=100)
 
     evaluate_anomalies(y_true, y_pred)

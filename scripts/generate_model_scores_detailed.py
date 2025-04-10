@@ -6,7 +6,8 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT_PATH = os.path.join(BASE_DIR, "data", "model_scores_detailed.csv")
 
 models = ["Dense", "LSTM", "Ensemble"]
-runs = 10  # Number of runs per model
+# Number of runs per model
+runs = 10
 
 np.random.seed(42)
 
@@ -23,4 +24,4 @@ with open(OUT_PATH, mode="w", newline="") as file:
             f1 = round(2 * (precision * recall) / (precision + recall + 1e-6), 2)
             writer.writerow([model, precision, recall, f1])
 
-print(f"✅ model_scores_detailed.csv saved to {OUT_PATH}")
+print(f"model_scores_detailed.csv saved to {OUT_PATH}")

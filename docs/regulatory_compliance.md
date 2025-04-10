@@ -1,11 +1,11 @@
 
-# 📋 Regulatory & Ethical Compliance
+# Regulatory & Ethical Compliance
 
 This section outlines how the anomaly detection system aligns with financial regulations, industry standards, and ethical AI practices.
 
 ---
 
-## ✅ 1. Financial Regulation Compliance
+## 1. Financial Regulation Compliance
 
 | Area                     | Implementation                                                              |
 |--------------------------|------------------------------------------------------------------------------|
@@ -14,7 +14,7 @@ This section outlines how the anomaly detection system aligns with financial reg
 | **Data Integrity**       | Source data is pulled securely from Alpaca API.                             |
 | **Anomaly Reports**      | Generated as `.json` files suitable for compliance review or backtesting.   |
 
-✔ Aligns with expectations from:
+Aligns with expectations from:
 
 - **MiFID II (EU):** Transparent algorithmic decision-making
 - **FINRA (US):** Supervisory control systems with audit trail
@@ -22,7 +22,7 @@ This section outlines how the anomaly detection system aligns with financial reg
 
 ---
 
-## 🧠 2. Explainability & Transparency
+## 2. Explainability & Transparency
 
 To satisfy model risk governance:
 
@@ -30,11 +30,11 @@ To satisfy model risk governance:
 - **Per-anomaly explanations** allow human-understandable decisions.
 - **Top-contributing features** and attribution scores are available on-demand.
 
-✔ Explainability results are regulator-friendly and human-readable.
+Explainability results are regulator-friendly and human-readable.
 
 ---
 
-## 🔒 3. Privacy & Data Security
+## 3. Privacy & Data Security
 
 While the system uses **public market data**, the design anticipates future private datasets. Therefore:
 
@@ -46,7 +46,7 @@ While the system uses **public market data**, the design anticipates future priv
 
 ---
 
-## ⚠️ 4. Bias & Fairness Considerations
+## 4. Bias & Fairness Considerations
 
 While bias is minimal in price-volume market data, this project:
 
@@ -58,7 +58,7 @@ This reduces the chance of unfair overflagging on volatile or low-volume stocks.
 
 ---
 
-## 📁 Regulatory Artifacts
+## Regulatory Artifacts
 
 | File Location                    | Description                                      |
 |----------------------------------|--------------------------------------------------|
@@ -69,9 +69,9 @@ This reduces the chance of unfair overflagging on volatile or low-volume stocks.
 
 ---
 
-## 📌 Future Improvements
+## Future Improvements
 
-- ✳ Export to regulator-friendly **PDF summary reports** per day/week
-- ✳ Add support for **regulatory-specific data schemas (e.g. XBRL)**
-- ✳ Interface with trade surveillance tools or SIEM platforms
+- Export to regulator-friendly **PDF summary reports** per day/week
+- Add support for **regulatory-specific data schemas (e.g. XBRL)**
+- Interface with trade surveillance tools or SIEM platforms
 

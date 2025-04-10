@@ -15,7 +15,7 @@ def load_model_and_data():
     data_path = os.path.join(base_dir, "data", "processed_data_with_features.csv")
 
     if not os.path.exists(model_path):
-        st.error("❌ Model not found. Run `models/anomaly_detection.py` first.")
+        st.error("Model not found. Run `models/anomaly_detection.py` first.")
         return None, None, None, None
 
     autoencoder = tf.keras.models.load_model(model_path)
@@ -46,10 +46,10 @@ def detect_anomalies(autoencoder, data_scaled, threshold=None):
 
 #  Streamlit UI
 st.set_page_config(page_title="Anomaly Detection Dashboard", layout="wide")
-st.title("📈 Real-Time Financial Anomaly Detection")
+st.title("Real-Time Financial Anomaly Detection")
 
 # Sidebar settings
-st.sidebar.markdown("## ⚙️ Settings")
+st.sidebar.markdown("## Settings")
 threshold_slider = st.sidebar.slider("Anomaly Threshold (percentile)", 80, 99, 95)
 
 # Load everything
@@ -60,11 +60,11 @@ if autoencoder is not None:
     original_data["Anomaly"] = anomalies.astype(int)
     original_data["Reconstruction Error"] = mse
 
-    st.metric("🚨 Anomalies Detected", int(np.sum(anomalies)))
+    st.metric("Anomalies Detected", int(np.sum(anomalies)))
 
-    # 📊 Plot
-    st.subheader("📉 Stock Prices with Anomalies")
-    fig = px.line(original_data, x="timestamp", y="Close", title="📊 Close Price Over Time")
+    # Plot
+    st.subheader("Stock Prices with Anomalies")
+    fig = px.line(original_data, x="timestamp", y="Close", title="Close Price Over Time")
     fig.add_scatter(
         x=original_data[anomalies]["timestamp"],
         y=original_data[anomalies]["Close"],
@@ -75,15 +75,15 @@ if autoencoder is not None:
     st.plotly_chart(fig, use_container_width=True)
 
     # Show anomaly table
-    with st.expander("🧪 Detected Anomalies Table"):
+    with st.expander("Detected Anomalies Table"):
         st.dataframe(original_data[original_data["Anomaly"] == 1].reset_index(drop=True))
 
     #  Preview all data
-    with st.expander("📄 Preview Full Dataset"):
+    with st.expander("Preview Full Dataset"):
         st.dataframe(original_data.head(25))
 
         # Show SHAP summary plot
-        st.subheader("🧠 Model Explainability (SHAP)")
+        st.subheader("Model Explainability (SHAP)")
         shap_image_path = os.path.join("visualization", "exports", "shap_summary.png")
 
         if os.path.exists(shap_image_path):
@@ -93,6 +93,6 @@ if autoencoder is not None:
 
     # Export detected anomalies
     csv = original_data[original_data["Anomaly"] == 1].to_csv(index=False).encode("utf-8")
-    st.download_button("⬇️ Download Anomalies CSV", csv, "anomalies.csv", "text/csv")
+    st.download_button("Download Anomalies CSV", csv, "anomalies.csv", "text/csv")
 
-st.success("✅ Dashboard ready!")
+st.success("Dashboard ready!")

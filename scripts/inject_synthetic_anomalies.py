@@ -42,4 +42,4 @@ for idx in anomaly_indices:
 
 # Save new dataset
 df.to_csv(output_path, index=False)
-print(f"✅ Injected {N} synthetic anomalies and saved to {output_path}")
+print(f"Injected {N} synthetic anomalies and saved to {output_path}")
