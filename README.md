@@ -6,7 +6,7 @@ A real-time anomaly detection system for high-frequency financial data using an 
 
 ## Project Overview
 
-- **Type:** Final Year Project — BSc Computer Science & AI, University of Sussex  
+- **Type:** Final Year Project — BSc Computer Science & Artificial Intelligence
 - **Objective:** Detect and explain financial anomalies in real-time  
 - **Core Tech:** Python · TensorFlow · Streamlit · FastAPI · Alpaca API
 
