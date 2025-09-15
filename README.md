@@ -20,7 +20,7 @@ A real-time anomaly detection system for high-frequency financial data using an 
 - **Regulator Mode**: Auto-saves JSON audit logs  
 - **Risk Scoring**: Quantifies severity of anomalies  
 - **Real-Time Streaming**: With Alpaca fallback  
-- **Explanation Metrics**: Fidelity, Sparsity, Consistencyg
+- **Explanation Metrics**: Fidelity, Sparsity, Consistency
 
 ---
 
